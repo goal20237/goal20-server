@@ -571,6 +571,11 @@ def main():
                                       'BTTS_YES', 'BTTS_NO'}
                 assert set(pr['strength']) == {'home_attack_home', 'home_defence_home',
                                                'away_attack_away', 'away_defence_away'}
+            elif pr.get('reason') == 'thin_data':
+                # Weak data: NO BET whatever the probability, with the reason.
+                assert pr['quality'] == 'cold' and pr['pick'] is None, pr
+                assert pr['why'][2].startswith('NO BET: not enough data'), pr['why']
+                statuses['thin_data'] = statuses.get('thin_data', 0) + 1
             elif pr.get('best'):
                 assert pr['best']['probability'] < 0.70
     assert statuses.get('PICK'), statuses
@@ -592,6 +597,7 @@ def main():
         assert secret not in site_text, f'a key reached the public site: {secret}'
     engine_checks(tmp)
     ticket_checks(tmp)
+    weak_data_checks()
 
     print(f'\nOK · full run used {used_full} requests, quick run used {m2["requests_used"]}; '
           f'{len(rows)} history rows, {len(positive)} CSV rows mapped, odds on {len(fd_odds)} fixtures')
@@ -1335,6 +1341,33 @@ def math_prod(values):
 def math_exp(x):
     import math
     return math.exp(x)
+
+
+def weak_data_checks():
+    """Thin-data NO BET never reaches a ticket; learning keeps live
+    corrections when the newest matches show no clear difference."""
+    from server import learning, tickets
+    pred = {'ts': 2_000_000_000, 'probs': {'1X': 0.9}, 'quality': 'cold', 'reason': 'thin_data',
+            'model': {'cold': True, 'evidence': [2, 9]}}
+    assert not tickets._open(pred, 1_000_000_000, 8.0, allow_cold=True)
+    pred['reason'] = 'below_70'
+    assert tickets._open(pred, 1_000_000_000, 8.0, allow_cold=True)
+
+    real_gate = learning.gate
+    try:
+        learning.gate = lambda rows: (None, 0.2210, 0.2209, 500)    # tie, not worse
+        rows = [{'ts': i, 'lg': 1, 'cold': False, 'm': '1X', 'p': 0.8, 'won': i % 3 != 0} for i in range(400)]
+        prev = {'status': 'active', 'adjustments': {}}
+        rep = learning.build_report({'l': []}, rows, 400, {}, prev, now=1_800_000_000)
+        assert rep['status'] == 'active' and rep['adjustments'], rep['status']
+        rep = learning.build_report({'l': []}, rows, 400, {}, {'status': 'none'}, now=1_800_000_000)
+        assert rep['status'] == 'none' and rep['quality']['test_matches'] == 500, rep
+        learning.gate = lambda rows: (None, 0.2210, 0.2213, 500)    # slightly worse: switched off
+        rep = learning.build_report({'l': []}, rows, 400, {}, prev, now=1_800_000_000)
+        assert rep['status'] == 'none', rep['status']
+    finally:
+        learning.gate = real_gate
+    print('Weak-data NO BET and learning hold OK')
 
 
 if __name__ == '__main__':

@@ -49,6 +49,10 @@ PARAMS = {
 # fatigue make the numbers less reliable. They are flagged everywhere and
 # their confidence is cut by VOLATILITY_PENALTY for the Daily Top 3.
 VOLATILITY_PENALTY = 0.05
+# A cold-start match is only rated for a bet when both teams
+# have at least this many stored results and the competition itself is
+# known. Below that the numbers are mostly averages, so it is NO BET.
+MIN_COLD_EVIDENCE = 5
 MAX_TEAM_GOALS = 3.5      # no side is expected to score more than this (3.94 was an error)
 _GENERIC = {'real', 'club', 'deportivo', 'sporting', 'athletic', 'atletico', 'atlético', 'united', 'city', 'town',
             'inter', 'dynamo', 'dinamo', 'sport', 'rovers', 'wanderers', 'albion', 'fc', 'cf', 'sc', 'ac', 'as',
@@ -689,6 +693,14 @@ class PredictionEngine:
         pred['why'] = explain(home, away, pred)
         pred['why'][0] = (f"Thin data (cold start): {home} has {nh} stored match(es), {away} {na}. "
                           f"GOAL20 leans on {source} and each side's recent results, so trust this less.")
+        if min(nh, na) < MIN_COLD_EVIDENCE or source == 'worldwide averages':
+            # Weak data: keep the numbers for information, but never a bet.
+            pred['status'], pred['reason'], pred['pick'] = STATUS_SKIP, 'thin_data', None
+            pred['why'][2] = (f"NO BET: not enough data. "
+                              + (f"GOAL20 has only {min(nh, na)} stored result(s) for "
+                                 f"{home if nh <= na else away} and needs at least {MIN_COLD_EVIDENCE} for each team."
+                                 if min(nh, na) < MIN_COLD_EVIDENCE else
+                                 "GOAL20 has almost no results from this competition, so the numbers are worldwide averages."))
         return self._flag(pred, fx, national, True)
 
     def _assemble(self, fx, lg, rm, gm, xg_res, xg_goals, form, quality):
