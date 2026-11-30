@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     env:
       API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
@@ -53,7 +53,7 @@ jobs:
       # fetch cycles were used today) is kept between runs here, never in
       # the public repository.
       - name: Restore the SQLite cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: data/cache
           key: goal20-cache-${{ github.run_id }}
@@ -64,7 +64,7 @@ jobs:
 
       - name: Keep the SQLite cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: data/cache
           key: goal20-cache-${{ github.run_id }}-${{ github.run_attempt }}
@@ -85,5 +85,17 @@ jobs:
           path: site
           include-hidden-files: true
 
+      # GitHub sometimes cannot see the files it was just given ("Fetching
+      # artifact metadata failed"). The first try may fail; if it does, wait
+      # 30 seconds and publish once more. The run only fails if both fail.
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait before publishing again
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
