@@ -670,20 +670,18 @@
   "7848": "Brazil|Mirassol"
  },
  "window": [
-  "2026-11-29",
-  "2026-12-01",
-  "2026-11-30"
+  "2026-11-30",
+  "2026-12-02",
+  "2026-12-01"
  ],
- "last_full": "2026-11-30T10:03:32.396555+00:00",
+ "last_full": "2026-12-01T04:17:42.349786+00:00",
  "plan_name": "Free",
  "div_league": {
   "ARG": 128,
   "SWE": 113,
   "E3": 45,
-  "T1": 203,
   "B1": 144,
   "NOR": 103,
-  "I1": 135,
   "JPN": 98,
   "ROU": 283,
   "POL": 106,
@@ -2077,7 +2075,15 @@
   "segunda3|Andratx": 8151,
   "segunda4|Atletico Central": 24723,
   "thai1|Rayong FC": 2797,
-  "turkey2|Adana Demirspor": 3563
+  "turkey2|Adana Demirspor": 3563,
+  "algir1|Khenchela": 10752,
+  "algir1|ASO Chlef": 931,
+  "algir1|Biskra": 909,
+  "azer|Sumqayit": -600802207,
+  "germany3|Regensburg": -1023713032,
+  "greece1|Aris": -394788371,
+  "kuwait|Kazma SC": 3540,
+  "segunda4|Linares": -135316618
  },
  "espn_teams": {
   "4771": 1606,
@@ -3188,7 +3194,8 @@
   "21994": 5327,
   "7527": 2897,
   "9655": 28571,
-  "21438": 7504
+  "21438": 7504,
+  "493": 550
  },
  "espn_own": {
   "eng.1": false,
@@ -3264,7 +3271,7 @@
   "nor.1.promotion.relegation": false,
   "caf.confed": false,
   "afc.champions": false,
-  "afc.cup": true,
+  "afc.cup": false,
   "rsa.1": false,
   "uefa.champions": true,
   "sco.challenge": true,
