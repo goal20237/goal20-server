@@ -18,6 +18,10 @@
 4. filter_high_confidence_picks(): the single safest market at 70.0% or
    more, otherwise the match is SKIPPED_LOW_EDGE (no bet).
 5. explain(): three plain-language bullets for every match.
+6. European club cups (server 1.15): Champions, Europa and Conference
+   League matches use each club's strength inside its own league plus a
+   level for every league, learned from earlier European results
+   (see EURO below). Weak data there is NO BET too.
 
 Two fits per competition: a light pull toward the league average (prior 6)
 for 1 / X / 2 / double chance, and a strong pull (prior 40) for goals
@@ -49,6 +53,10 @@ PARAMS = {
 # fatigue make the numbers less reliable. They are flagged everywhere and
 # their confidence is cut by VOLATILITY_PENALTY for the Daily Top 3.
 VOLATILITY_PENALTY = 0.05
+# A cold-start match is only rated for a bet when both teams
+# have at least this many stored results and the competition itself is
+# known. Below that the numbers are mostly averages, so it is NO BET.
+MIN_COLD_EVIDENCE = 5
 MAX_TEAM_GOALS = 3.5      # no side is expected to score more than this (3.94 was an error)
 _GENERIC = {'real', 'club', 'deportivo', 'sporting', 'athletic', 'atletico', 'atlético', 'united', 'city', 'town',
             'inter', 'dynamo', 'dinamo', 'sport', 'rovers', 'wanderers', 'albion', 'fc', 'cf', 'sc', 'ac', 'as',
@@ -72,6 +80,78 @@ CONGESTION_DAYS = 3        # played less than 3 days before kickoff
 CONGESTION_WINDOW = 8      # or 3+ matches in the 8 days before kickoff
 _CUP = re.compile(r"\b(cup|coupe|copa|pokal|coppa|ta[cç]a|beker|trophy|shield|knock-?out|play-?offs?|"
                   r"super ?cup|supercopa|carabao)\b", re.I)
+
+# European club cups (server 1.15): Champions League, Europa League and
+# Conference League, qualifiers included. Teams from different countries
+# rarely meet, so ratings fitted inside the cup are almost blind. Instead
+# each team keeps its strength inside its OWN league, and every league gets
+# one "level" learned from all earlier European results (a Dutch side that
+# is 3rd at home is stronger than a side that is 3rd in Gibraltar).
+# Walk-forward backtest (680 matches, July-November 2026, parameters chosen
+# on July-14 September only): 1X2 log loss on 234 later matches 0.976,
+# the old formula 1.024, the cup's own averages 1.045.
+EURO = {
+    'offset_prior': 30.0,     # pull of every league level toward average (pseudo-matches)
+    'form_power': 0.75,       # how much of the domestic strength carries into Europe
+    'min_train': 20,          # earlier European results needed before rating any cup match
+    'min_league_matches': 6,  # earlier European matches a league needs before its level counts for a bet
+    'train_days': 450,
+    'rho': -0.05,
+    'l3': 0.05,
+    'iterations': 60,
+}
+_EURO_CUP = re.compile(r"\b(champions league|europa league|conference league)\b", re.I)
+_EURO_EXCLUDE = re.compile(r"women|youth|u-?1\d|u-?2\d|under", re.I)
+
+
+def is_euro_cup(league):
+    """True for the UEFA club cups (and their qualifiers), from the
+    competition name: 'UEFA Champions League', 'UEFA Conference League
+    Qualifying', 'UEFA Europa Conference League' ..."""
+    name = (league or {}).get('name') or ''
+    return ('uefa' in name.lower() and bool(_EURO_CUP.search(name))
+            and not _EURO_EXCLUDE.search(name))
+
+
+def fit_league_levels(train, prior=EURO['offset_prior'], iterations=EURO['iterations']):
+    """League levels from European results. train: [(home goals, away goals,
+    home key, away key, home attack, home defence, away attack, away
+    defence)], attack/defence relative to the team's own league. Returns
+    ({key: level}, home goals base, away goals base). A level of +0.3 means
+    that league's teams score about 35% more (and concede 26% less) against
+    an average European side than their league numbers alone say."""
+    s = {}
+    for x in train:
+        s.setdefault(x[2], 0.0)
+        s.setdefault(x[3], 0.0)
+    hb, ab = 1.5, 1.2
+    for _ in range(iterations):
+        nh = dh = na = da = 0.0
+        for gh, ga, kh, ka, ah, deh, aa, dea in train:
+            e = math.exp(s[kh] - s[ka])
+            nh += gh
+            dh += ah * dea * e
+            na += ga
+            da += aa * deh / e
+        if dh > 0 and da > 0:
+            hb, ab = nh / dh, na / da
+        g = dict.fromkeys(s, 0.0)
+        cur = dict.fromkeys(s, 0.0)
+        for gh, ga, kh, ka, ah, deh, aa, dea in train:
+            e = math.exp(s[kh] - s[ka])
+            lh, la = hb * ah * dea * e, ab * aa * deh / e
+            gr = (gh - lh) - (ga - la)
+            g[kh] += gr
+            g[ka] -= gr
+            cur[kh] += lh + la
+            cur[ka] += lh + la
+        for k in s:   # one Newton step per level, with a pull toward 0
+            s[k] += (g[k] - prior * s[k]) / (cur[k] + prior)
+        mean = sum(s.values()) / len(s) if s else 0.0
+        for k in s:
+            s[k] -= mean
+    return s, hb, ab
+
 
 # National teams play about 10 matches a year: a longer memory.
 POOL_PARAMS = dict(PARAMS, half_life_days=365, train_days=1460)
@@ -452,6 +532,8 @@ class PredictionEngine:
         for rows in self.by_league.values():
             rows.sort(key=lambda r: r[1])
         self._fits = {}
+        self._euro_ids = {lid for lid, l in self.leagues.items() if is_euro_cup(l)}
+        self._euro = {}
         self._venue = {}
         self._by_team = None
         self._global = None
@@ -583,6 +665,10 @@ class PredictionEngine:
                 'GOAL20 does not rate club friendlies.',
                 'Status SKIPPED_LOW_EDGE: no bet.'])
         cutoff = self.cutoff_for(fx['ts'])
+        if pool is None and (fx['lg']['id'] in self._euro_ids or is_euro_cup(league)):
+            pred = self._euro_match(fx, cutoff)
+            if pred is not None:
+                return pred
         lg = pool if pool is not None else fx['lg']['id']
         res = self._fit(lg, cutoff, PARAMS['prior_result'])
         gls = self._fit(lg, cutoff, PARAMS['prior_goals']) if res else None
@@ -652,6 +738,116 @@ class PredictionEngine:
         pred['derby'] = derby
         return self._flag(pred, fx, pool is not None, False)
 
+    # ------------------------------------------- European club cups (1.15)
+    def _home_league(self, team, cutoff):
+        """The competition a club played most in the last 450 days, leaving
+        out the European cups and the national-team pool."""
+        oldest = cutoff - EURO['train_days'] * DAY
+        count = {}
+        for r in self._team_all(team):
+            if oldest <= r[1] < cutoff and r[2] not in self._euro_ids and r[2] not in self.pools.values():
+                count[r[2]] = count.get(r[2], 0) + 1
+        return max(count, key=lambda k: (count[k], k)) if count else None
+
+    def _euro_team(self, team, cutoff):
+        """(level key, attack, defence, evidence, league id) of a club: its
+        strength inside its own league. A club GOAL20 cannot rate at home is
+        its own 'league' with average strength (and never a bet)."""
+        lg = self._home_league(team, cutoff)
+        fit = self._fit(lg, cutoff, PARAMS['prior_result']) if lg is not None else None
+        if fit:
+            R = Ratings(fit)
+            if R.covers(team):
+                fp = EURO['form_power']
+                return ('L', lg), R.att(team) ** fp, R.de(team) ** fp, R.weight(team), lg
+        return ('T', team), 1.0, 1.0, 0.0, None
+
+    def _euro_levels(self, cutoff):
+        """League levels from every European cup result before cutoff
+        (computed once per day). None when there are too few results."""
+        if cutoff in self._euro:
+            return self._euro[cutoff]
+        oldest = cutoff - EURO['train_days'] * DAY
+        rows = sorted((r for lid in self._euro_ids for r in self.by_league.get(lid) or []
+                       if oldest <= r[1] < cutoff), key=lambda r: (r[1], r[0]))
+        out = None
+        if len(rows) >= EURO['min_train']:
+            train, seen = [], {}
+            for r in rows:
+                kh, ah, dh, _, _ = self._euro_team(r[4], cutoff)
+                ka, aa, da, _, _ = self._euro_team(r[5], cutoff)
+                train.append((r[6], r[7], kh, ka, ah, dh, aa, da))
+                seen[kh] = seen.get(kh, 0) + 1
+                seen[ka] = seen.get(ka, 0) + 1
+            levels, hb, ab = fit_league_levels(train)
+            out = {'levels': levels, 'hb': hb, 'ab': ab, 'n': len(train), 'seen': seen}
+        self._euro[cutoff] = out
+        return out
+
+    def _euro_match(self, fx, cutoff):
+        """A Champions / Europa / Conference League match, rated on one
+        scale across leagues. None when GOAL20 has too few European results
+        (the normal formula then rates it)."""
+        lv = self._euro_levels(cutoff)
+        if lv is None:
+            return None
+        home, away = fx['h'].get('name') or 'Home', fx['a'].get('name') or 'Away'
+        h, a = fx['h']['id'], fx['a']['id']
+        kh, ah, dh, wh, lgh = self._euro_team(h, cutoff)
+        ka, aa, da, wa, lga = self._euro_team(a, cutoff)
+        sh, sa = lv['levels'].get(kh, 0.0), lv['levels'].get(ka, 0.0)
+        e = math.exp(sh - sa)
+        hb, ab = lv['hb'], lv['ab']
+        if fx.get('neutral'):
+            hb = ab = math.sqrt(hb * ab)
+        lh = min(MAX_TEAM_GOALS, max(0.05, hb * ah * da * e))
+        la = min(MAX_TEAM_GOALS, max(0.05, ab * aa * dh / e))
+        m = score_matrix(lh, la, EURO['rho'], EURO['l3'])
+        fh_, gh_, nh_ = self._recent_form(h, cutoff)
+        fa_, ga_, na_ = self._recent_form(a, cutoff)
+        form = {'home': {'n': nh_, 'for': round(fh_ / nh_, 2) if nh_ else 0.0,
+                         'against': round(gh_ / nh_, 2) if nh_ else 0.0},
+                'away': {'n': na_, 'for': round(fa_ / na_, 2) if na_ else 0.0,
+                         'against': round(ga_ / na_, 2) if na_ else 0.0},
+                'any_venue': True}
+        pred = self._assemble(fx, fx['lg']['id'], m, m, (lh, la), (lh, la), form, 'full')
+        pred['strength'] = {'home_attack_home': round(ah, 3), 'home_defence_home': round(dh, 3),
+                            'away_attack_away': round(aa, 3), 'away_defence_away': round(da, 3)}
+        seen_h, seen_a = lv['seen'].get(kh, 0), lv['seen'].get(ka, 0)
+        pred['model'] = {'n': lv['n'], 'rho': EURO['rho'], 'l3': EURO['l3'], 'cutoff': cutoff,
+                         'evidence': [round(wh, 1), round(wa, 1)], 'pool': None, 'formula': 'europe',
+                         'level': [round(sh, 3), round(sa, 3)], 'level_matches': [seen_h, seen_a]}
+
+        def where(lg, level, seen):
+            name = (self.leagues.get(lg) or {}).get('name') if lg is not None else None
+            if name is None:
+                return 'no league GOAL20 can rate'
+            pct = round((math.exp(level) - 1) * 100)
+            side = 'about average' if abs(pct) < 5 else f"{abs(pct)}% {'stronger' if pct > 0 else 'weaker'} than average"
+            return f"{name} ({side} in Europe, from {seen} European match(es))"
+
+        why = explain(home, away, pred)
+        why[0] = (f"European cup formula: each club is rated on its own league form, and each league's level "
+                  f"comes from {lv['n']} earlier European results. {home}: {where(lgh, sh, seen_h)}. "
+                  f"{away}: {where(lga, sa, seen_a)}.")
+        x, y, ps = pred['score']
+        why[1] = (f"Expected score {home} {lh:.2f} - {la:.2f} {away}; most likely {x}-{y} ({_pct(ps)}). "
+                  f"Tested on 234 European matches it had not seen: clearly better than the old cup "
+                  f"formula, but not proven to beat bookmaker odds.")
+        weak = []
+        if kh[0] == 'T' or ka[0] == 'T':
+            weak.append(f"GOAL20 has no league rating for {home if kh[0] == 'T' else away}")
+        for team, key, seen in ((home, kh, seen_h), (away, ka, seen_a)):
+            if key[0] == 'L' and seen < EURO['min_league_matches']:
+                weak.append(f"only {seen} earlier European match(es) from {team}'s league "
+                            f"(needs {EURO['min_league_matches']})")
+        if weak:
+            pred['status'], pred['reason'], pred['pick'] = STATUS_SKIP, 'thin_data', None
+            why[2] = 'NO BET: not enough data. ' + '; '.join(weak) + '.'
+        pred['why'] = why
+        pred['derby'] = False
+        return self._flag(pred, fx, False, False)
+
     def _cold_match(self, fx, lg, cutoff, res, neutral, national):
         """Cold start: a team with too few stored matches (or a competition
         GOAL20 has barely seen) is still rated - from the competition's (or
@@ -689,6 +885,14 @@ class PredictionEngine:
         pred['why'] = explain(home, away, pred)
         pred['why'][0] = (f"Thin data (cold start): {home} has {nh} stored match(es), {away} {na}. "
                           f"GOAL20 leans on {source} and each side's recent results, so trust this less.")
+        if min(nh, na) < MIN_COLD_EVIDENCE or source == 'worldwide averages':
+            # Weak data: keep the numbers for information, but never a bet.
+            pred['status'], pred['reason'], pred['pick'] = STATUS_SKIP, 'thin_data', None
+            pred['why'][2] = (f"NO BET: not enough data. "
+                              + (f"GOAL20 has only {min(nh, na)} stored result(s) for "
+                                 f"{home if nh <= na else away} and needs at least {MIN_COLD_EVIDENCE} for each team."
+                                 if min(nh, na) < MIN_COLD_EVIDENCE else
+                                 "GOAL20 has almost no results from this competition, so the numbers are worldwide averages."))
         return self._flag(pred, fx, national, True)
 
     def _assemble(self, fx, lg, rm, gm, xg_res, xg_goals, form, quality):

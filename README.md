@@ -185,6 +185,9 @@ data/                 stored days, team-name map, checks (saved by the bot)
 tests/test_server.py  offline end-to-end test:  python tests/test_server.py
 ```
 
+## 1.15.0
+European cup formula. Champions League, Europa League and Conference League matches (qualifiers included) are no longer rated from the cup's own few results. Each club keeps its strength inside its own league, and every league gets one level (how strong its clubs are in Europe), learned from all earlier European results. Honest test: parameters were chosen on July to 14 September 2026 only, then the formula predicted 234 later European matches it had not seen. 1X2 log loss (lower is better) was 0.976, against 1.024 for the old formula and 1.045 for simply using the cup's averages. The gain is real (95% range 0.006 to 0.093) but this does not show the formula beats bookmaker odds. NO BET when GOAL20 cannot rate a club in its own league, or has seen fewer than 6 European matches from that club's league. Also includes the publish retry and the weak-data NO BET fixes.
+
 ## 1.14.0
 Learning loop (`server/learning.py`). Every full run the server re-predicts about 90 days of finished matches using only the data known before each match, compares what it said with what happened, and writes `data/learning/report.json`. Where the model was proven over-confident (enough matches, at least 40 per league), the probability is trimmed: reduce-only, half strength, at most 8 points. A correction goes live only if it would have helped on the newest 40% of the matches it was not trained on; otherwise it is rolled back. Every lost Daily Top 3 leg gets a plain-language cause (derby, thin data, no price, bookmaker disagreed, bad luck...). The report summary is published in `manifest.json` (`learning`) for the app's Learning card. Quick runs reuse the stored report.
 

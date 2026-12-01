@@ -6,6 +6,7 @@ Run:  python tests/test_server.py
 import gzip
 import importlib
 import json
+import math
 import os
 import random
 import shutil
@@ -571,6 +572,12 @@ def main():
                                       'BTTS_YES', 'BTTS_NO'}
                 assert set(pr['strength']) == {'home_attack_home', 'home_defence_home',
                                                'away_attack_away', 'away_defence_away'}
+            elif pr.get('reason') == 'thin_data':
+                # Weak data: NO BET whatever the probability, with the reason.
+                assert (pr['quality'] == 'cold' or pr['model'].get('formula') == 'europe') \
+                    and pr['pick'] is None, pr
+                assert pr['why'][2].startswith('NO BET: not enough data'), pr['why']
+                statuses['thin_data'] = statuses.get('thin_data', 0) + 1
             elif pr.get('best'):
                 assert pr['best']['probability'] < 0.70
     assert statuses.get('PICK'), statuses
@@ -592,6 +599,8 @@ def main():
         assert secret not in site_text, f'a key reached the public site: {secret}'
     engine_checks(tmp)
     ticket_checks(tmp)
+    weak_data_checks()
+    euro_checks()
 
     print(f'\nOK · full run used {used_full} requests, quick run used {m2["requests_used"]}; '
           f'{len(rows)} history rows, {len(positive)} CSV rows mapped, odds on {len(fd_odds)} fixtures')
@@ -1335,6 +1344,109 @@ def math_prod(values):
 def math_exp(x):
     import math
     return math.exp(x)
+
+
+def weak_data_checks():
+    """Thin-data NO BET never reaches a ticket; learning keeps live
+    corrections when the newest matches show no clear difference."""
+    from server import learning, tickets
+    pred = {'ts': 2_000_000_000, 'probs': {'1X': 0.9}, 'quality': 'cold', 'reason': 'thin_data',
+            'model': {'cold': True, 'evidence': [2, 9]}}
+    assert not tickets._open(pred, 1_000_000_000, 8.0, allow_cold=True)
+    pred['reason'] = 'below_70'
+    assert tickets._open(pred, 1_000_000_000, 8.0, allow_cold=True)
+
+    real_gate = learning.gate
+    try:
+        learning.gate = lambda rows: (None, 0.2210, 0.2209, 500)    # tie, not worse
+        rows = [{'ts': i, 'lg': 1, 'cold': False, 'm': '1X', 'p': 0.8, 'won': i % 3 != 0} for i in range(400)]
+        prev = {'status': 'active', 'adjustments': {}}
+        rep = learning.build_report({'l': []}, rows, 400, {}, prev, now=1_800_000_000)
+        assert rep['status'] == 'active' and rep['adjustments'], rep['status']
+        rep = learning.build_report({'l': []}, rows, 400, {}, {'status': 'none'}, now=1_800_000_000)
+        assert rep['status'] == 'none' and rep['quality']['test_matches'] == 500, rep
+        learning.gate = lambda rows: (None, 0.2210, 0.2213, 500)    # slightly worse: switched off
+        rep = learning.build_report({'l': []}, rows, 400, {}, prev, now=1_800_000_000)
+        assert rep['status'] == 'none', rep['status']
+    finally:
+        learning.gate = real_gate
+    print('Weak-data NO BET and learning hold OK')
+
+
+def euro_checks():
+    """Server 1.15: Champions / Europa / Conference League matches are rated
+    on one scale across leagues; weak data is NO BET."""
+    from server import prediction_engine as pe
+    for name, want in (('UEFA Champions League', True), ('UEFA Conference League Qualifying', True),
+                       ('UEFA Europa Conference League', True), ('UEFA Europa League', True),
+                       ('AFC Champions League Two', False), ("CAF Women's Champions League", False),
+                       ('UEFA Youth League', False), ('UEFA Nations League', False),
+                       ("UEFA Women's Champions League", False), ('Premier League', False)):
+        assert pe.is_euro_cup({'name': name}) is want, name
+
+    rnd = random.Random(115)
+    day, start = 86400, 1_780_000_000
+
+    def poisson(lam):
+        k, p, lim = 0, 1.0, math.exp(-lam)
+        while True:
+            p *= rnd.random()
+            if p <= lim:
+                return k
+            k += 1
+
+    strong, weak = list(range(1001, 1011)), list(range(2001, 2011))
+    rows, mid = [], 1
+    for lg, teams in ((10, strong), (20, weak)):
+        for rnd_no in range(3):
+            for h in teams:
+                for a in teams:
+                    if h != a:
+                        hq, aq = 1 + (teams.index(h) < 3) * 0.4, 1 + (teams.index(a) < 3) * 0.4
+                        ts = start + (rnd_no * 90 + (h + a) % 80) * day
+                        rows.append([mid, ts, lg, 2026, h, a, poisson(1.45 * hq / aq), poisson(1.15 * aq / hq)])
+                        mid += 1
+    cup_rows = []
+    for i in range(60):   # the strong league's clubs are clearly better in Europe
+        h, a = (strong[i % 10], weak[(i * 3) % 10]) if i % 2 else (weak[i % 10], strong[(i * 7) % 10])
+        f = 1.8 if h in strong else 1 / 1.8
+        ts = start + (200 + i) * day
+        cup_rows.append([mid, ts, 30, 2026, h, a, poisson(1.4 * f), poisson(1.1 / f)])
+        mid += 1
+    leagues = [{'id': 10, 'name': 'Strong League', 'country': 'A'},
+               {'id': 20, 'name': 'Weak League', 'country': 'B'},
+               {'id': 30, 'name': 'UEFA Europa League', 'country': 'World'}]
+    now = start + 300 * day
+    eng = pe.PredictionEngine({'l': leagues, 'm': rows + cup_rows}, cache=None, log=lambda *a: None, now=now)
+
+    def fx(h, a, lg=30):
+        return {'id': 9_000_000 + h * 10_000 + a, 'ts': now + day, 'lg': {'id': lg, 'name': 'UEFA Europa League'},
+                'h': {'id': h, 'name': f'T{h}'}, 'a': {'id': a, 'name': f'T{a}'}}
+
+    # Two mid-table sides (same place in their own leagues): the strong league's side is favoured.
+    p1 = eng.predict_match(fx(strong[5], weak[5]))
+    p2 = eng.predict_match(fx(weak[5], strong[5]))
+    for p in (p1, p2):
+        assert p['model'].get('formula') == 'europe', p['model']
+        assert abs(sum(p['probs'][k] for k in ('1', 'X', '2')) - 1) < 1e-6
+        assert len(p['why']) == 3 and p['why'][0].startswith('European cup formula')
+    assert p1['model']['level'][0] > 0 > p1['model']['level'][1], p1['model']
+    assert p1['probs']['1'] > p1['probs']['2'] and p2['probs']['2'] > p2['probs']['1'], (p1['probs'], p2['probs'])
+
+    # A club GOAL20 cannot rate at home: numbers shown, but NO BET.
+    p3 = eng.predict_match(fx(strong[0], 777777))
+    assert p3['model'].get('formula') == 'europe'
+    assert p3['status'] == pe.STATUS_SKIP and p3['reason'] == 'thin_data' and p3['pick'] is None, p3
+    assert p3['why'][2].startswith('NO BET: not enough data'), p3['why']
+
+    # Too few European results so far: the normal formula is used instead.
+    eng2 = pe.PredictionEngine({'l': leagues, 'm': rows + cup_rows[:10]}, cache=None, log=lambda *a: None, now=now)
+    assert eng2.predict_match(fx(strong[5], weak[5]))['model'].get('formula') != 'europe'
+
+    # A domestic match is untouched by the cup formula.
+    p4 = eng.predict_match(fx(strong[0], strong[9], lg=10) | {'lg': {'id': 10, 'name': 'Strong League'}})
+    assert p4['model'].get('formula') is None
+    print('European cup formula OK')
 
 
 if __name__ == '__main__':

@@ -217,6 +217,8 @@ def _open(pred, now, min_evidence, allow_cold=False):
     allow_cold, a cold-start rating)."""
     if pred.get('ts', 0) <= now or not pred.get('probs'):
         return False
+    if pred.get('reason') == 'thin_data':     # NO BET: not enough data
+        return False
     if pred.get('st') and pred['st'] not in ('NS', 'TBD'):
         return False
     if is_cold(pred):
