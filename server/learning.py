@@ -305,8 +305,17 @@ def build_report(history, rows, matches, archive, previous=None, now=None):
     adjustments, status, quality = {}, 'not_enough_data', {}
     if len(rows) >= MIN_REVIEW:
         passed, raw, new, tn = gate(rows)
+        was_active = (previous or {}).get('status') == 'active'
+        if passed is None and was_active and raw is not None and new <= raw:
+            # The newest matches show no clear difference, but the corrections
+            # do not make them worse either: keep yesterday's caution instead
+            # of switching every correction off for a day (they only ever
+            # lower a probability).
+            passed = True
         if passed is None:
             status = 'none'
+            if raw is not None:
+                quality = {'test_matches': tn, 'brier_before': round(raw, 4), 'brier_after': round(new, 4)}
         elif passed:
             status = 'active'
             adjustments = fit_adjustments(rows)

@@ -983,6 +983,11 @@ def enrich_candidates(api, enrich, history, fixtures):
             continue
         if 'friendl' in f['lg']['name'].lower():
             continue
+        if min(f['id'], f['h']['id'], f['a']['id']) <= 0:
+            # Known only from football-charts.com / ESPN / CSV data (GOAL20's
+            # own negative ids): API-Football does not know it, so asking
+            # would waste a request ("H2h field does not match [id-id]").
+            continue
         s = rank.score(f, idx)
         if s and s[0] > -0.04:
             scored.append((s[0], f))
