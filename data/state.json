@@ -689,7 +689,6 @@
   "SC0": 179,
   "RUS": 235,
   "D2": 79,
-  "SP2": 141,
   "I2": 136,
   "SC3": 184,
   "EC": 45,
@@ -2083,7 +2082,8 @@
   "germany3|Regensburg": -1023713032,
   "greece1|Aris": -394788371,
   "kuwait|Kazma SC": 3540,
-  "segunda4|Linares": -135316618
+  "segunda4|Linares": -135316618,
+  "morocco|IR Tanger": -770538861
  },
  "espn_teams": {
   "4771": 1606,
@@ -3195,7 +3195,12 @@
   "7527": 2897,
   "9655": 28571,
   "21438": 7504,
-  "493": 550
+  "493": 550,
+  "185": 1597,
+  "9723": 1617,
+  "9727": 1603,
+  "2022": 135,
+  "21717": 9791
  },
  "espn_own": {
   "eng.1": false,
@@ -3232,7 +3237,7 @@
   "slv.1": false,
   "ger.1": false,
   "ecu.1": false,
-  "gua.1": true,
+  "gua.1": false,
   "fra.coupe_de_france": false,
   "bol.copa": false,
   "fra.1": false,
@@ -3264,7 +3269,7 @@
   "fra.2": false,
   "por.taca.portugal": true,
   "ind.1": false,
-  "ksa.1": true,
+  "ksa.1": false,
   "swe.1.promotion.relegation": false,
   "eng.2": false,
   "conmebol.sudamericana": false,
@@ -3284,8 +3289,10 @@
   "ita.coppa_italia": false,
   "ger.dfb_pokal": false,
   "ned.cup": false,
-  "concacaf.womens.championship": false
+  "concacaf.womens.championship": false,
+  "concacaf.central.american.cup": false,
+  "arg.copa": false
  },
- "suspended_until": 0,
- "suspended_why": ""
+ "suspended_until": 1796267989.9471455,
+ "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
