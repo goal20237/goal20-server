@@ -880,7 +880,8 @@
   "610": -775288721,
   "7509": -280633759,
   "1887": -166089130,
-  "2051": 450
+  "2051": 450,
+  "682": -38526300
  },
  "fc_teams": {
   "algir1|ES Setif": 905,
@@ -2083,7 +2084,11 @@
   "greece1|Aris": -394788371,
   "kuwait|Kazma SC": 3540,
   "segunda4|Linares": -135316618,
-  "morocco|IR Tanger": -770538861
+  "morocco|IR Tanger": -770538861,
+  "holland3|VVSB": 1251,
+  "kuwait|Al Kuwait": -692346836,
+  "kuwait|Al Salmiya": -372993251,
+  "kuwait|Al Tadamon": -57632965
  },
  "espn_teams": {
   "4771": 1606,
@@ -3293,6 +3298,6 @@
   "concacaf.central.american.cup": false,
   "arg.copa": false
  },
- "suspended_until": 1796267989.9471455,
+ "suspended_until": 1796277141.6704028,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
