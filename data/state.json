@@ -2088,7 +2088,8 @@
   "holland3|VVSB": 1251,
   "kuwait|Al Kuwait": -692346836,
   "kuwait|Al Salmiya": -372993251,
-  "kuwait|Al Tadamon": -57632965
+  "kuwait|Al Tadamon": -57632965,
+  "segunda1|Arosa SC": 9605
  },
  "espn_teams": {
   "4771": 1606,
@@ -3300,6 +3301,6 @@
   "concacaf.central.american.cup": false,
   "arg.copa": false
  },
- "suspended_until": 1796354870.219486,
+ "suspended_until": 1796364049.4225352,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
