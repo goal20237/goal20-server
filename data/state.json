@@ -2089,7 +2089,14 @@
   "kuwait|Al Kuwait": -692346836,
   "kuwait|Al Salmiya": -372993251,
   "kuwait|Al Tadamon": -57632965,
-  "segunda1|Arosa SC": 9605
+  "segunda1|Arosa SC": 9605,
+  "saudi1|Al Shabab": -722706183,
+  "saudi1|Al Diriyah": -707671232,
+  "saudi1|Al Ettifaq": -331011038,
+  "saudi1|Al Hilal": -960402684,
+  "saudi2|Al Diriyah": -707671232,
+  "segunda1|Real Avila": -365976215,
+  "segunda5|Real Avila": -365976215
  },
  "espn_teams": {
   "4771": 1606,
@@ -3246,7 +3253,8 @@
   "2589": 7748,
   "20770": 7711,
   "132948": 8899,
-  "132350": 7214
+  "132350": 7214,
+  "139": -783957417
  },
  "espn_own": {
   "eng.1": false,
@@ -3317,7 +3325,7 @@
   "ind.1": false,
   "ksa.1": false,
   "swe.1.promotion.relegation": false,
-  "eng.2": true,
+  "eng.2": false,
   "conmebol.sudamericana": false,
   "nor.1.promotion.relegation": false,
   "caf.confed": false,
@@ -3339,6 +3347,6 @@
   "concacaf.central.american.cup": false,
   "arg.copa": false
  },
- "suspended_until": 1796436214.348049,
+ "suspended_until": 1796445781.2119694,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
