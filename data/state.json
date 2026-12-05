@@ -679,7 +679,6 @@
  "div_league": {
   "ARG": 128,
   "SWE": 113,
-  "E3": 45,
   "B1": 144,
   "NOR": 103,
   "JPN": 98,
@@ -2096,7 +2095,10 @@
   "saudi1|Al Hilal": -960402684,
   "saudi2|Al Diriyah": -707671232,
   "segunda1|Real Avila": -365976215,
-  "segunda5|Real Avila": -365976215
+  "segunda5|Real Avila": -365976215,
+  "saudi1|Abha": -382902555,
+  "saudi1|Al Taawon": -46935204,
+  "saudi2|Abha": -382902555
  },
  "espn_teams": {
   "4771": 1606,
@@ -3254,7 +3256,13 @@
   "20770": 7711,
   "132948": 8899,
   "132350": 7214,
-  "139": -783957417
+  "139": -783957417,
+  "995": 7411,
+  "3279": 332,
+  "18000": 3473,
+  "18822": 4417,
+  "19436": 4922,
+  "20219": 6427
  },
  "espn_own": {
   "eng.1": false,
@@ -3345,8 +3353,9 @@
   "ned.cup": false,
   "concacaf.womens.championship": false,
   "concacaf.central.american.cup": false,
-  "arg.copa": false
+  "arg.copa": false,
+  "bra.copa_do_brazil": false
  },
- "suspended_until": 1796445781.2119694,
+ "suspended_until": 1796522504.206197,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
