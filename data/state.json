@@ -2098,7 +2098,11 @@
   "segunda5|Real Avila": -365976215,
   "saudi1|Abha": -382902555,
   "saudi1|Al Taawon": -46935204,
-  "saudi2|Abha": -382902555
+  "saudi2|Abha": -382902555,
+  "saudi1|Neom SC": -173381428,
+  "saudi1|Al Khaleej": -968797242,
+  "saudi1|Al Ittihad": -204779277,
+  "saudi1|Al Kholood": -807438090
  },
  "espn_teams": {
   "4771": 1606,
@@ -3356,6 +3360,6 @@
   "arg.copa": false,
   "bra.copa_do_brazil": false
  },
- "suspended_until": 1796522504.206197,
+ "suspended_until": 1796531215.4565427,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
