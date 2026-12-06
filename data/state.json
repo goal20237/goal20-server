@@ -2104,7 +2104,11 @@
   "saudi1|Al Ittihad": -204779277,
   "saudi1|Al Kholood": -807438090,
   "kuwait|Al Qadisiya": -455881134,
-  "kuwait|Al Naser": -700147480
+  "kuwait|Al Naser": -700147480,
+  "saudi1|Al Hazem": -45257739,
+  "saudi1|Al Fayha": -606523189,
+  "saudi1|Al Riyadh": -589561611,
+  "saudi1|Al Fateh": -963131942
  },
  "espn_teams": {
   "4771": 1606,
@@ -3363,6 +3367,6 @@
   "arg.copa": false,
   "bra.copa_do_brazil": false
  },
- "suspended_until": 1796608788.5496445,
+ "suspended_until": 1796617465.0559583,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
