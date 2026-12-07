@@ -3346,7 +3346,7 @@
   "ind.1": false,
   "ksa.1": false,
   "swe.1.promotion.relegation": false,
-  "eng.2": true,
+  "eng.2": false,
   "conmebol.sudamericana": false,
   "nor.1.promotion.relegation": false,
   "caf.confed": false,
@@ -3369,6 +3369,6 @@
   "arg.copa": false,
   "bra.copa_do_brazil": false
  },
- "suspended_until": 1796696208.9636884,
+ "suspended_until": 1796705941.7185667,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
