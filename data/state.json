@@ -2108,7 +2108,10 @@
   "saudi1|Al Hazem": -45257739,
   "saudi1|Al Fayha": -606523189,
   "saudi1|Al Riyadh": -589561611,
-  "saudi1|Al Fateh": -963131942
+  "saudi1|Al Fateh": -963131942,
+  "morocco|Union Touarga": -35527947,
+  "primera1|CF Talavera": -98075403,
+  "segunda5|CF Talavera": -98075403
  },
  "espn_teams": {
   "4771": 1606,
@@ -3304,7 +3307,7 @@
   "arg.2": false,
   "arg.supercopa": false,
   "ned.2": false,
-  "eng.trophy": true,
+  "eng.trophy": false,
   "esp.1": false,
   "mex.1": false,
   "esp.copa_del_rey": false,
@@ -3367,8 +3370,9 @@
   "concacaf.womens.championship": false,
   "concacaf.central.american.cup": false,
   "arg.copa": false,
-  "bra.copa_do_brazil": false
+  "bra.copa_do_brazil": false,
+  "fifa.intercontinental_cup": false
  },
- "suspended_until": 1796705941.7185667,
+ "suspended_until": 1796819622.39553,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
