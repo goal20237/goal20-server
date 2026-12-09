@@ -2112,7 +2112,9 @@
   "morocco|Union Touarga": -35527947,
   "primera1|CF Talavera": -98075403,
   "segunda5|CF Talavera": -98075403,
-  "primera1|AD Merida": -537270247
+  "primera1|AD Merida": -537270247,
+  "egypt|Arab Contractors": -691485230,
+  "south|Dag & Red": -40356869
  },
  "espn_teams": {
   "4771": 1606,
@@ -3374,6 +3376,6 @@
   "bra.copa_do_brazil": false,
   "fifa.intercontinental_cup": false
  },
- "suspended_until": 1796914249.0027778,
+ "suspended_until": 1796927580.5735953,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
