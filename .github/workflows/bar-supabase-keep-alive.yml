@@ -1,0 +1,33 @@
+name: Keep bar Supabase awake
+# Free Supabase projects pause after 7 days with no activity.
+# This asks the database for the time twice a week (Monday and Thursday, 07:17 Cameroon time),
+# so the project never reaches 7 quiet days. It does not read or change any data.
+# The project address and key are kept in repository secrets, not in this file.
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ask the database for the time
+        env:
+          SUPABASE_URL: ${{ secrets.BAR_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.BAR_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Add the secrets BAR_SUPABASE_URL and BAR_SUPABASE_PUBLISHABLE_KEY (Settings > Secrets and variables > Actions)."; exit 1
+          fi
+          for i in 1 2 3; do
+            code=$(curl -sS -o out.txt -w '%{http_code}' --max-time 30 -X POST \
+              "${SUPABASE_URL%/}/rest/v1/rpc/keep_alive" \
+              -H "apikey: $SUPABASE_KEY" -H "Content-Type: application/json" -d '{}') || code=000
+            echo "Try $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Supabase did not answer. If keep_alive is missing, run bar-keepalive/keep_alive.sql in the SQL Editor. If the project is paused, restore it in the Supabase dashboard."
+          exit 1
