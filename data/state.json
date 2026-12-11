@@ -2114,7 +2114,14 @@
   "segunda5|CF Talavera": -98075403,
   "primera1|AD Merida": -537270247,
   "egypt|Arab Contractors": -691485230,
-  "south|Dag & Red": -40356869
+  "south|Dag & Red": -40356869,
+  "egypt|Al Qanah": -462232706,
+  "morocco|Berkane": -956077583,
+  "morocco|FAR Rabat": -541112060,
+  "saudi1|Al Faisaly": -769112073,
+  "saudi1|Al-Faisaly": -769112073,
+  "saudi2|Al-Faisaly": -769112073,
+  "korea1|Seoul E-Land": -393232359
  },
  "espn_teams": {
   "4771": 1606,
@@ -3281,12 +3288,15 @@
   "20219": 6427,
   "191": 1596,
   "3991": 1693,
-  "302": -303992505
+  "302": -303992505,
+  "361": -286229148,
+  "559": 733,
+  "22069": 22595
  },
  "espn_own": {
   "eng.1": false,
   "col.copa": false,
-  "bol.1": false,
+  "bol.1": true,
   "ned.1": false,
   "arg.1": false,
   "nor.1": false,
@@ -3374,8 +3384,9 @@
   "concacaf.central.american.cup": false,
   "arg.copa": false,
   "bra.copa_do_brazil": false,
-  "fifa.intercontinental_cup": false
+  "fifa.intercontinental_cup": false,
+  "par.1.supercopa": false
  },
- "suspended_until": 1797007543.1738694,
+ "suspended_until": 1797020408.1567776,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
