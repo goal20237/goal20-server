@@ -2126,7 +2126,13 @@
   "egypt|Abu Qir Semad": -507630964,
   "egypt|Asyut Petroleum": -527551523,
   "saudi1|Al Ahli SC": -952341284,
-  "saudi1|Al Qadsiah": -1071302225
+  "saudi1|Al Qadsiah": -1071302225,
+  "azer|Shamakhi": -1050084422,
+  "germany3|Dusseldorf": -389575523,
+  "italy2|L.R. Vicenza": -737245872,
+  "italy3a|L.R. Vicenza": -737245872,
+  "morocco|Widad Temara": -394068342,
+  "saudi1|Al Nassr": -57544233
  },
  "espn_teams": {
   "4771": 1606,
@@ -3399,6 +3405,6 @@
   "par.1.supercopa": false,
   "sco.cis": false
  },
- "suspended_until": 1797179845.308804,
+ "suspended_until": 1797189115.4659739,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
