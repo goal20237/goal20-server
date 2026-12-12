@@ -2121,7 +2121,12 @@
   "saudi1|Al Faisaly": -769112073,
   "saudi1|Al-Faisaly": -769112073,
   "saudi2|Al-Faisaly": -769112073,
-  "korea1|Seoul E-Land": -393232359
+  "korea1|Seoul E-Land": -393232359,
+  "egypt|ZED": -317612861,
+  "egypt|Abu Qir Semad": -507630964,
+  "egypt|Asyut Petroleum": -527551523,
+  "saudi1|Al Ahli SC": -952341284,
+  "saudi1|Al Qadsiah": -1071302225
  },
  "espn_teams": {
   "4771": 1606,
@@ -3291,12 +3296,18 @@
   "302": -303992505,
   "361": -286229148,
   "559": 733,
-  "22069": 22595
+  "22069": 22595,
+  "189": 1609,
+  "266": 256,
+  "258": 249,
+  "257": 257,
+  "8352": 942,
+  "20043": 2110
  },
  "espn_own": {
   "eng.1": false,
   "col.copa": false,
-  "bol.1": true,
+  "bol.1": false,
   "ned.1": false,
   "arg.1": false,
   "nor.1": false,
@@ -3327,7 +3338,7 @@
   "mex.2": false,
   "slv.1": false,
   "ger.1": false,
-  "ecu.1": false,
+  "ecu.1": true,
   "gua.1": false,
   "fra.coupe_de_france": false,
   "bol.copa": false,
@@ -3385,8 +3396,9 @@
   "arg.copa": false,
   "bra.copa_do_brazil": false,
   "fifa.intercontinental_cup": false,
-  "par.1.supercopa": false
+  "par.1.supercopa": false,
+  "sco.cis": false
  },
- "suspended_until": 1797097947.064769,
+ "suspended_until": 1797107807.7083201,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
