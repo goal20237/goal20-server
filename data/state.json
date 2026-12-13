@@ -2132,7 +2132,23 @@
   "italy2|L.R. Vicenza": -737245872,
   "italy3a|L.R. Vicenza": -737245872,
   "morocco|Widad Temara": -394068342,
-  "saudi1|Al Nassr": -57544233
+  "saudi1|Al Nassr": -57544233,
+  "belgium1|St. Liege": -57404393,
+  "czech1|Zbrojovka Brno": -630752807,
+  "germany3|Wurzburger Kickers": -692134249,
+  "germany3|Preussen Munster": -611079575,
+  "italy3b|Ostiamare": -1053799641,
+  "morocco|Difaa El Jadidi": -902817118,
+  "morocco|Raja Casablanca": -326832760,
+  "primera1|Dep. Fabril": -1072442783,
+  "primera1|R. Union": -323667653,
+  "primera2|Aguilas FC": -991640427,
+  "segunda1|Dep. Fabril": -1072442783,
+  "segunda2|Pena": -852606382,
+  "segunda2|R. Union": -323667653,
+  "segunda4|Aguilas FC": -991640427,
+  "thai1|Buriram": -592807816,
+  "turkey2|Bodrumspor": -605396336
  },
  "espn_teams": {
   "4771": 1606,
@@ -3405,6 +3421,6 @@
   "par.1.supercopa": false,
   "sco.cis": false
  },
- "suspended_until": 1797263508.8128638,
+ "suspended_until": 1797274550.0440152,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
