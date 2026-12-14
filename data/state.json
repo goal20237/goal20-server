@@ -3324,7 +3324,12 @@
   "258": 249,
   "257": 257,
   "8352": 942,
-  "20043": 2110
+  "20043": 2110,
+  "3611": -90878367,
+  "22432": 9886,
+  "17569": 9873,
+  "22084": 9623,
+  "17570": 5264
  },
  "espn_own": {
   "eng.1": false,
@@ -3356,7 +3361,7 @@
   "eng.trophy": false,
   "esp.1": false,
   "mex.1": false,
-  "esp.copa_del_rey": false,
+  "esp.copa_del_rey": true,
   "mex.2": false,
   "slv.1": false,
   "ger.1": false,
@@ -3401,7 +3406,7 @@
   "caf.confed": false,
   "afc.champions": false,
   "afc.cup": false,
-  "rsa.1": false,
+  "rsa.1": true,
   "uefa.champions": true,
   "sco.challenge": true,
   "chi.copa_chi": false,
@@ -3419,8 +3424,9 @@
   "bra.copa_do_brazil": false,
   "fifa.intercontinental_cup": false,
   "par.1.supercopa": false,
-  "sco.cis": false
+  "sco.cis": false,
+  "eng.league_cup": false
  },
- "suspended_until": 1797274550.0440152,
+ "suspended_until": 1797358835.7099457,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
