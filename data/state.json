@@ -3360,7 +3360,9 @@
   "18838": 1263,
   "22038": 14235,
   "132998": -555929738,
-  "8501": 1284
+  "8501": 1284,
+  "134238": 28293,
+  "8170": -301019962
  },
  "espn_own": {
   "eng.1": false,
@@ -3427,7 +3429,7 @@
   "ita.2": false,
   "fifa.world.u17": false,
   "fra.2": false,
-  "por.taca.portugal": true,
+  "por.taca.portugal": false,
   "ind.1": false,
   "ksa.1": false,
   "swe.1.promotion.relegation": false,
@@ -3448,7 +3450,7 @@
   "caf.champions": false,
   "ita.coppa_italia": false,
   "ger.dfb_pokal": false,
-  "ned.cup": true,
+  "ned.cup": false,
   "concacaf.womens.championship": false,
   "concacaf.central.american.cup": false,
   "arg.copa": false,
@@ -3456,8 +3458,9 @@
   "fifa.intercontinental_cup": false,
   "par.1.supercopa": false,
   "sco.cis": false,
-  "eng.league_cup": false
+  "eng.league_cup": false,
+  "bol.ply.rel": false
  },
- "suspended_until": 1797378429.3272219,
+ "suspended_until": 1797454948.8796368,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
