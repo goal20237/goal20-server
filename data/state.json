@@ -3363,7 +3363,10 @@
   "132998": -555929738,
   "8501": 1284,
   "134238": 28293,
-  "8170": -301019962
+  "8170": -301019962,
+  "21372": 531,
+  "21149": -161498901,
+  "21424": 536
  },
  "espn_own": {
   "eng.1": false,
@@ -3401,7 +3404,7 @@
   "ger.1": false,
   "ecu.1": true,
   "gua.1": false,
-  "fra.coupe_de_france": false,
+  "fra.coupe_de_france": true,
   "bol.copa": false,
   "fra.1": false,
   "usa.1": false,
@@ -3462,6 +3465,6 @@
   "eng.league_cup": false,
   "bol.ply.rel": false
  },
- "suspended_until": 1797516316.3412719,
+ "suspended_until": 1797579360.8148358,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
