@@ -2177,7 +2177,11 @@
   "thai1|Rasisalai Utd": -255184530,
   "azer|Imisli FK": -930228166,
   "saudi2|Al Ula": -868056540,
-  "saudi2|Al-Ula": -868056540
+  "saudi2|Al-Ula": -868056540,
+  "algir1|Temouchent": -495714020,
+  "algir1|Constantine": -113124118,
+  "algir1|Oran": -1022615688,
+  "algir1|Saoura": -350860145
  },
  "espn_teams": {
   "4771": 1606,
@@ -3404,7 +3408,7 @@
   "eng.fa": false,
   "nonfifa": false,
   "bra.1": false,
-  "esp.copa_de_la_reina": true,
+  "esp.copa_de_la_reina": false,
   "usa.nwsl": false,
   "usa.usl.1": false,
   "ven.1": false,
@@ -3482,6 +3486,6 @@
   "bol.ply.rel": false,
   "arg.trofeo_de_la_campeones": false
  },
- "suspended_until": 1797748757.6053517,
+ "suspended_until": 1797758503.601673,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
