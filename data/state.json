@@ -3373,7 +3373,16 @@
   "133286": -317144991,
   "21128": 541,
   "5326": 947,
-  "132890": 6421
+  "132890": 6421,
+  "20093": 530,
+  "21428": 548,
+  "131393": 719,
+  "21175": -228116508,
+  "20091": 529,
+  "5786": 734,
+  "21377": -684846152,
+  "133287": -333922610,
+  "131383": 9395
  },
  "espn_own": {
   "eng.1": false,
@@ -3395,7 +3404,7 @@
   "eng.fa": false,
   "nonfifa": false,
   "bra.1": false,
-  "esp.copa_de_la_reina": false,
+  "esp.copa_de_la_reina": true,
   "usa.nwsl": false,
   "usa.usl.1": false,
   "ven.1": false,
@@ -3458,7 +3467,7 @@
   "uefa.europa.conf": true,
   "sco.tennents": true,
   "conmebol.libertadores": false,
-  "caf.champions": true,
+  "caf.champions": false,
   "ita.coppa_italia": false,
   "ger.dfb_pokal": false,
   "ned.cup": false,
@@ -3470,8 +3479,9 @@
   "par.1.supercopa": false,
   "sco.cis": false,
   "eng.league_cup": false,
-  "bol.ply.rel": false
+  "bol.ply.rel": false,
+  "arg.trofeo_de_la_campeones": false
  },
- "suspended_until": 1797674369.5295966,
+ "suspended_until": 1797748757.6053517,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
