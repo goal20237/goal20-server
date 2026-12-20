@@ -2182,7 +2182,9 @@
   "algir1|Constantine": -113124118,
   "algir1|Oran": -1022615688,
   "algir1|Saoura": -350860145,
-  "norway|Kongsvinger": -301019962
+  "norway|Kongsvinger": -301019962,
+  "algir1|El Biar": -240257547,
+  "algir1|Rouisset": -323964284
  },
  "espn_teams": {
   "4771": 1606,
@@ -3487,6 +3489,6 @@
   "bol.ply.rel": false,
   "arg.trofeo_de_la_campeones": false
  },
- "suspended_until": 1797835429.4759579,
+ "suspended_until": 1797845436.8029716,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
