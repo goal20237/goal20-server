@@ -2181,7 +2181,8 @@
   "algir1|Temouchent": -495714020,
   "algir1|Constantine": -113124118,
   "algir1|Oran": -1022615688,
-  "algir1|Saoura": -350860145
+  "algir1|Saoura": -350860145,
+  "norway|Kongsvinger": -301019962
  },
  "espn_teams": {
   "4771": 1606,
@@ -3463,7 +3464,7 @@
   "caf.confed": true,
   "afc.champions": false,
   "afc.cup": false,
-  "rsa.1": true,
+  "rsa.1": false,
   "uefa.champions": true,
   "sco.challenge": true,
   "chi.copa_chi": false,
@@ -3486,6 +3487,6 @@
   "bol.ply.rel": false,
   "arg.trofeo_de_la_campeones": false
  },
- "suspended_until": 1797758503.601673,
+ "suspended_until": 1797835429.4759579,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
