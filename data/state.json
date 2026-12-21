@@ -3418,7 +3418,7 @@
   "arg.2": false,
   "arg.supercopa": false,
   "ned.2": false,
-  "eng.trophy": false,
+  "eng.trophy": true,
   "esp.1": false,
   "mex.1": false,
   "esp.copa_del_rey": true,
@@ -3487,8 +3487,9 @@
   "sco.cis": false,
   "eng.league_cup": false,
   "bol.ply.rel": false,
-  "arg.trofeo_de_la_campeones": false
+  "arg.trofeo_de_la_campeones": false,
+  "ita.super_cup": false
  },
- "suspended_until": 1797845436.8029716,
+ "suspended_until": 1797929539.9721234,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
