@@ -2254,7 +2254,9 @@
   "ucl|PSV": 197,
   "ucl|RB Leipzig": 173,
   "ucl|Lens": 116,
-  "ucl|Bayern Munich": 157
+  "ucl|Bayern Munich": 157,
+  "algir1|USM Alger": -924358450,
+  "algir1|MC Alger": -33900573
  },
  "espn_teams": {
   "4771": 1606,
@@ -3564,6 +3566,6 @@
   "arg.trofeo_de_la_campeones": false,
   "ita.super_cup": false
  },
- "suspended_until": 1798356979.0293162,
+ "suspended_until": 1798366554.256643,
  "suspended_why": "Your account is suspended, check on https://dashboard.api-football.com."
 }
