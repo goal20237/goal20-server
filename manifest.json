@@ -1,0 +1,1170 @@
+{
+ "app": "goal20",
+ "version": "1.16.0",
+ "generated": "2027-01-02T13:39:12.182566+00:00",
+ "mode": "full",
+ "plan": "free",
+ "provider_plan": "Free",
+ "requests_used": 0,
+ "provider_remaining": 99,
+ "provider_limit": 100,
+ "days": [
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31",
+  "2027-01-01",
+  "2027-01-02",
+  "2027-01-03"
+ ],
+ "today": "2027-01-02",
+ "tomorrow": "2027-01-03",
+ "history_results": 39405,
+ "files": {
+  "history": "9d74dd55874d4778",
+  "enrich": "ede8317d9524b42f",
+  "days": {
+   "2026-12-26": "09f4703c75968695",
+   "2026-12-27": "bfd10b3a71a95829",
+   "2026-12-28": "d1a08b28e46823f0",
+   "2026-12-29": "cfe6e2f5a51ba0d7",
+   "2026-12-30": "968d62bf7ab952c8",
+   "2026-12-31": "f3b82c245cf9df7b",
+   "2027-01-01": "9f3c2bcc21b957bf",
+   "2027-01-02": "8b2788863ad6744d",
+   "2027-01-03": "3a56fbfb0f77d2b2"
+  },
+  "predictions": {
+   "2027-01-01": "ddb81dcf2e4ca716",
+   "2027-01-02": "0883ac4b316e781b",
+   "2027-01-03": "503bf0523a30b647"
+  },
+  "standings": "754857caee71a87f"
+ },
+ "api_suspended": true,
+ "api_note": "Your account is suspended, check on https://dashboard.api-football.com.",
+ "sources": [
+  "football-data.org",
+  "football-charts.com",
+  "oddspapi.io (betPawa prices)",
+  "ESPN scoreboard (worldwide, national teams)",
+  "international results (martj42, public domain)",
+  "football-data.co.uk"
+ ],
+ "attribution": [
+  "Data by football-charts.com"
+ ],
+ "status_note": "",
+ "fetch": {
+  "source": "football-data.org",
+  "every_hours": 6.0,
+  "max_cycles_per_day": 4,
+  "cycles_today": 1,
+  "day": "2027-01-02",
+  "last_fetch": 1798878536
+ },
+ "tickets_record": {
+  "top3": {
+   "won": 23,
+   "lost": 11,
+   "void": 1,
+   "pending": 2,
+   "units": 6.36,
+   "expected_wins": 18.12,
+   "odds_basis": "fair odds",
+   "recent": [
+    {
+     "day": "2027-01-03",
+     "result": "PENDING",
+     "odds": 1.73,
+     "legs": 3,
+     "won_legs": 0,
+     "grade": "A"
+    },
+    {
+     "day": "2027-01-02",
+     "result": "PENDING",
+     "odds": 1.74,
+     "legs": 3,
+     "won_legs": 0,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-31",
+     "result": "WON",
+     "odds": 1.89,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-30",
+     "result": "WON",
+     "odds": 1.88,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-29",
+     "result": "WON",
+     "odds": 1.82,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-27",
+     "result": "LOST",
+     "odds": 1.79,
+     "legs": 3,
+     "won_legs": 2,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-26",
+     "result": "WON",
+     "odds": 1.74,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-23",
+     "result": "LOST",
+     "odds": 1.77,
+     "legs": 3,
+     "won_legs": 2,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-22",
+     "result": "LOST",
+     "odds": 1.92,
+     "legs": 3,
+     "won_legs": 2,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-21",
+     "result": "WON",
+     "odds": 1.83,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-20",
+     "result": "WON",
+     "odds": 1.76,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-19",
+     "result": "WON",
+     "odds": 1.74,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-18",
+     "result": "WON",
+     "odds": 1.77,
+     "legs": 3,
+     "won_legs": 3,
+     "grade": "A"
+    },
+    {
+     "day": "2026-12-15",
+     "result": "LOST",
+     "odds": 1.85,
+     "legs": 3,
+     "won_legs": 2,
+     "grade": "A"
+    }
+   ],
+   "grade": "A",
+   "text": "Grade A: 78%+ confidence, stable league match, full data",
+   "headline": true,
+   "skipped": 1
+  },
+  "top3_grades": {
+   "A": {
+    "won": 23,
+    "lost": 11,
+    "void": 1,
+    "pending": 2,
+    "units": 6.36,
+    "expected_wins": 18.12,
+    "odds_basis": "fair odds",
+    "recent": [
+     {
+      "day": "2027-01-03",
+      "result": "PENDING",
+      "odds": 1.73,
+      "legs": 3,
+      "won_legs": 0,
+      "grade": "A"
+     },
+     {
+      "day": "2027-01-02",
+      "result": "PENDING",
+      "odds": 1.74,
+      "legs": 3,
+      "won_legs": 0,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-31",
+      "result": "WON",
+      "odds": 1.89,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-30",
+      "result": "WON",
+      "odds": 1.88,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-29",
+      "result": "WON",
+      "odds": 1.82,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-27",
+      "result": "LOST",
+      "odds": 1.79,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-26",
+      "result": "WON",
+      "odds": 1.74,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-23",
+      "result": "LOST",
+      "odds": 1.77,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-22",
+      "result": "LOST",
+      "odds": 1.92,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-21",
+      "result": "WON",
+      "odds": 1.83,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-20",
+      "result": "WON",
+      "odds": 1.76,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-19",
+      "result": "WON",
+      "odds": 1.74,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-18",
+      "result": "WON",
+      "odds": 1.77,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "A"
+     },
+     {
+      "day": "2026-12-15",
+      "result": "LOST",
+      "odds": 1.85,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "A"
+     }
+    ],
+    "grade": "A",
+    "text": "Grade A: 78%+ confidence, stable league match, full data"
+   },
+   "B": {
+    "won": 6,
+    "lost": 6,
+    "void": 0,
+    "pending": 0,
+    "units": -0.66,
+    "expected_wins": 6.64,
+    "odds_basis": "fair odds",
+    "recent": [
+     {
+      "day": "2027-01-01",
+      "result": "LOST",
+      "odds": 1.91,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "B"
+     },
+     {
+      "day": "2026-12-28",
+      "result": "WON",
+      "odds": 1.84,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "B"
+     },
+     {
+      "day": "2026-12-24",
+      "result": "WON",
+      "odds": 2.02,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "B"
+     },
+     {
+      "day": "2026-12-17",
+      "result": "WON",
+      "odds": 1.92,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "B"
+     },
+     {
+      "day": "2026-12-16",
+      "result": "WON",
+      "odds": 1.82,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "B"
+     },
+     {
+      "day": "2026-12-09",
+      "result": "LOST",
+      "odds": 1.92,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "B"
+     },
+     {
+      "day": "2026-12-03",
+      "result": "LOST",
+      "odds": 1.94,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "B"
+     },
+     {
+      "day": "2026-12-02",
+      "result": "LOST",
+      "odds": 2.15,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "B"
+     },
+     {
+      "day": "2026-11-19",
+      "result": "WON",
+      "odds": 1.97,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "B"
+     },
+     {
+      "day": "2026-11-18",
+      "result": "LOST",
+      "odds": 1.96,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "B"
+     },
+     {
+      "day": "2026-11-17",
+      "result": "LOST",
+      "odds": 1.79,
+      "legs": 3,
+      "won_legs": 2,
+      "grade": "B"
+     },
+     {
+      "day": "2026-11-16",
+      "result": "WON",
+      "odds": 1.77,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "B"
+     }
+    ],
+    "grade": "B",
+    "text": "Grade B: 72%+ confidence, or 78%+ with higher human variance"
+   },
+   "C": {
+    "won": 2,
+    "lost": 0,
+    "void": 0,
+    "pending": 0,
+    "units": 1.32,
+    "expected_wins": 1.27,
+    "odds_basis": "fair odds",
+    "recent": [
+     {
+      "day": "2026-12-25",
+      "result": "WON",
+      "odds": 1.43,
+      "legs": 1,
+      "won_legs": 1,
+      "grade": "C"
+     },
+     {
+      "day": "2026-11-26",
+      "result": "WON",
+      "odds": 1.89,
+      "legs": 3,
+      "won_legs": 3,
+      "grade": "C"
+     }
+    ],
+    "grade": "C",
+    "text": "Grade C: 65%+ confidence, or a thin-data (cold-start) rating"
+   }
+  },
+  "top3_legs": {
+   "A": {
+    "won": 97,
+    "lost": 13,
+    "void": 7,
+    "expected": 88.98
+   },
+   "B": {
+    "won": 20,
+    "lost": 5,
+    "void": 0,
+    "expected": 20.74
+   },
+   "C": {
+    "won": 2,
+    "lost": 0,
+    "void": 0,
+    "expected": 1.61
+   }
+  },
+  "top3_skipped": 1,
+  "longshot": {
+   "won": 0,
+   "lost": 45,
+   "void": 2,
+   "pending": 2,
+   "units": -45.0,
+   "expected_wins": 0.06,
+   "odds_basis": "listed prices",
+   "recent": [
+    {
+     "day": "2027-01-03",
+     "result": "PENDING",
+     "odds": 1714.97,
+     "legs": 6,
+     "won_legs": 0
+    },
+    {
+     "day": "2027-01-02",
+     "result": "PENDING",
+     "odds": 2799.94,
+     "legs": 6,
+     "won_legs": 0
+    },
+    {
+     "day": "2027-01-01",
+     "result": "LOST",
+     "odds": 2621.18,
+     "legs": 7,
+     "won_legs": 3
+    },
+    {
+     "day": "2026-12-31",
+     "result": "LOST",
+     "odds": 2175.3,
+     "legs": 9,
+     "won_legs": 2
+    },
+    {
+     "day": "2026-12-30",
+     "result": "LOST",
+     "odds": 2756.88,
+     "legs": 7,
+     "won_legs": 2
+    },
+    {
+     "day": "2026-12-29",
+     "result": "LOST",
+     "odds": 1595.47,
+     "legs": 6,
+     "won_legs": 3
+    },
+    {
+     "day": "2026-12-28",
+     "result": "LOST",
+     "odds": 1975.14,
+     "legs": 7,
+     "won_legs": 2
+    },
+    {
+     "day": "2026-12-27",
+     "result": "LOST",
+     "odds": 1912.69,
+     "legs": 7,
+     "won_legs": 5
+    },
+    {
+     "day": "2026-12-26",
+     "result": "LOST",
+     "odds": 2424.85,
+     "legs": 6,
+     "won_legs": 0
+    },
+    {
+     "day": "2026-12-24",
+     "result": "LOST",
+     "odds": 1064.21,
+     "legs": 7,
+     "won_legs": 5
+    },
+    {
+     "day": "2026-12-23",
+     "result": "LOST",
+     "odds": 1701.74,
+     "legs": 10,
+     "won_legs": 2
+    },
+    {
+     "day": "2026-12-22",
+     "result": "LOST",
+     "odds": 1478.95,
+     "legs": 6,
+     "won_legs": 3
+    },
+    {
+     "day": "2026-12-21",
+     "result": "LOST",
+     "odds": 1272.49,
+     "legs": 9,
+     "won_legs": 6
+    },
+    {
+     "day": "2026-12-20",
+     "result": "LOST",
+     "odds": 2309.29,
+     "legs": 7,
+     "won_legs": 4
+    }
+   ],
+   "skipped": 3
+  }
+ },
+ "learning": {
+  "version": 1,
+  "at": "2027-01-02T13:39:11+00:00",
+  "status": "active",
+  "status_text": "Learning is active: some probabilities are trimmed where the model was proven over-confident.",
+  "sample": {
+   "matches": 1585,
+   "picks": 17208,
+   "from": 1791122400,
+   "to": 1798722600
+  },
+  "quality": {
+   "test_matches": 2671,
+   "brier_before": 0.2238,
+   "brier_after": 0.2235
+  },
+  "markets": [
+   {
+    "market": "1X",
+    "label": "1X (home or draw)",
+    "n": 1428,
+    "pred": 0.713,
+    "obs": 0.688
+   },
+   {
+    "market": "X2",
+    "label": "X2 (away or draw)",
+    "n": 1034,
+    "pred": 0.636,
+    "obs": 0.642
+   },
+   {
+    "market": "O1.5",
+    "label": "Over 1.5 goals",
+    "n": 1577,
+    "pred": 0.769,
+    "obs": 0.782
+   },
+   {
+    "market": "DNB1",
+    "label": "Draw no bet home",
+    "n": 807,
+    "pred": 0.659,
+    "obs": 0.646
+   },
+   {
+    "market": "DNB2",
+    "label": "Draw no bet away",
+    "n": 195,
+    "pred": 0.658,
+    "obs": 0.682
+   },
+   {
+    "market": "U2.5",
+    "label": "Under 2.5",
+    "n": 249,
+    "pred": 0.606,
+    "obs": 0.586
+   },
+   {
+    "market": "1",
+    "label": "Home win",
+    "n": 1468,
+    "pred": 0.446,
+    "obs": 0.442
+   },
+   {
+    "market": "2",
+    "label": "Away win",
+    "n": 1184,
+    "pred": 0.353,
+    "obs": 0.376
+   },
+   {
+    "market": "X",
+    "label": "Draw",
+    "n": 1505,
+    "pred": 0.265,
+    "obs": 0.254
+   },
+   {
+    "market": "O2.5",
+    "label": "Over 2.5",
+    "n": 1576,
+    "pred": 0.531,
+    "obs": 0.545
+   },
+   {
+    "market": "BTTS_YES",
+    "label": "Both teams score",
+    "n": 1583,
+    "pred": 0.564,
+    "obs": 0.541
+   },
+   {
+    "market": "BTTS_O2.5",
+    "label": "Both score & Over 2.5",
+    "n": 1572,
+    "pred": 0.445,
+    "obs": 0.43
+   },
+   {
+    "market": "H_O1.5",
+    "label": "Home team over 1.5",
+    "n": 1561,
+    "pred": 0.457,
+    "obs": 0.454
+   },
+   {
+    "market": "A_O1.5",
+    "label": "Away team over 1.5",
+    "n": 1469,
+    "pred": 0.374,
+    "obs": 0.38
+   }
+  ],
+  "bands": [
+   {
+    "lo": 0.65,
+    "hi": 0.7,
+    "n": 912,
+    "pred": 0.682,
+    "obs": 0.683
+   },
+   {
+    "lo": 0.7,
+    "hi": 0.75,
+    "n": 729,
+    "pred": 0.726,
+    "obs": 0.727
+   },
+   {
+    "lo": 0.75,
+    "hi": 0.8,
+    "n": 1061,
+    "pred": 0.775,
+    "obs": 0.772
+   },
+   {
+    "lo": 0.8,
+    "hi": 0.85,
+    "n": 490,
+    "pred": 0.823,
+    "obs": 0.837
+   },
+   {
+    "lo": 0.85,
+    "hi": 1.0,
+    "n": 255,
+    "pred": 0.88,
+    "obs": 0.847
+   }
+  ],
+  "lessons": [
+   "Both teams score on thin-data matches: the model said 57% but only 50% happened over 514 matches. Now trimmed by 3.4 points.",
+   "Both score & Over 2.5 on thin-data matches: the model said 46% but only 40% happened over 508 matches. Now trimmed by 2.5 points.",
+   "1X (home or draw) on thin-data matches: the model said 71% but only 67% happened over 490 matches. Now trimmed by 1.8 points.",
+   "Draw on thin-data matches: the model said 26% but only 22% happened over 501 matches. Now trimmed by 1.8 points.",
+   "Draw no bet home on thin-data matches: the model said 62% but only 59% happened over 333 matches. Now trimmed by 1.4 points.",
+   "1X (home or draw) in every league: the model said 71% but only 69% happened over 1428 matches. Now trimmed by 1.2 points.",
+   "Most common reason for lost Daily Top 3 legs so far: bad luck (no warning sign) (13 of 18)."
+  ],
+  "changes": [
+   "CHANGED  1X|all: -0.7 -> -1.2 pts (n=1428)",
+   "CHANGED  X|cold: -1.1 -> -1.8 pts (n=501)",
+   "CHANGED  BTTS_YES|cold: -2.4 -> -3.4 pts (n=514)",
+   "CHANGED  U2.5|all: -3.9 -> -0.8 pts (n=249)",
+   "NEW  A_O1.5|cold: -1.1 pts (n=491)",
+   "REMOVED  X2|all: no longer needed",
+   "REMOVED  U2.5|cold: no longer needed",
+   "REMOVED  DNB2|cold: no longer needed"
+  ],
+  "team": [
+   {
+    "role": "Analyst",
+    "job": "Re-predicts finished matches with only the data known before each one",
+    "state": "1585 matches, 17208 picks reviewed"
+   },
+   {
+    "role": "Risk",
+    "job": "Only trims probabilities (max 8 points, half strength, enough matches)",
+    "state": "14 correction(s) live"
+   },
+   {
+    "role": "QA",
+    "job": "Post-mortem of every lost Daily Top 3 leg",
+    "state": "18 lost, 119 won"
+   },
+   {
+    "role": "Release",
+    "job": "Tests on the newest 40% of matches; rolls back if worse",
+    "state": "passed"
+   }
+  ],
+  "trend": [
+   {
+    "day": "2026-12-04",
+    "n": 17320,
+    "brier": 0.2233,
+    "status": "active",
+    "cuts": 16
+   },
+   {
+    "day": "2026-12-05",
+    "n": 17285,
+    "brier": 0.2237,
+    "status": "active",
+    "cuts": 7
+   },
+   {
+    "day": "2026-12-06",
+    "n": 17264,
+    "brier": 0.2263,
+    "status": "active",
+    "cuts": 12
+   },
+   {
+    "day": "2026-12-07",
+    "n": 17260,
+    "brier": 0.2244,
+    "status": "active",
+    "cuts": 17
+   },
+   {
+    "day": "2026-12-08",
+    "n": 17260,
+    "brier": 0.225,
+    "status": "active",
+    "cuts": 15
+   },
+   {
+    "day": "2026-12-09",
+    "n": 17267,
+    "brier": 0.2227,
+    "status": "active",
+    "cuts": 12
+   },
+   {
+    "day": "2026-12-10",
+    "n": 17262,
+    "brier": 0.2226,
+    "status": "none",
+    "cuts": 0
+   },
+   {
+    "day": "2026-12-11",
+    "n": 17312,
+    "brier": 0.2262,
+    "status": "active",
+    "cuts": 14
+   },
+   {
+    "day": "2026-12-12",
+    "n": 17236,
+    "brier": 0.2236,
+    "status": "active",
+    "cuts": 11
+   },
+   {
+    "day": "2026-12-13",
+    "n": 17320,
+    "brier": 0.2251,
+    "status": "active",
+    "cuts": 16
+   },
+   {
+    "day": "2026-12-14",
+    "n": 17199,
+    "brier": 0.2226,
+    "status": "none",
+    "cuts": 0
+   },
+   {
+    "day": "2026-12-15",
+    "n": 17280,
+    "brier": 0.2215,
+    "status": "active",
+    "cuts": 10
+   },
+   {
+    "day": "2026-12-16",
+    "n": 17266,
+    "brier": 0.223,
+    "status": "none",
+    "cuts": 0
+   },
+   {
+    "day": "2026-12-17",
+    "n": 17205,
+    "brier": 0.2236,
+    "status": "active",
+    "cuts": 11
+   },
+   {
+    "day": "2026-12-18",
+    "n": 17207,
+    "brier": 0.224,
+    "status": "active",
+    "cuts": 13
+   },
+   {
+    "day": "2026-12-19",
+    "n": 17177,
+    "brier": 0.2261,
+    "status": "none",
+    "cuts": 0
+   },
+   {
+    "day": "2026-12-20",
+    "n": 17179,
+    "brier": 0.2231,
+    "status": "active",
+    "cuts": 7
+   },
+   {
+    "day": "2026-12-21",
+    "n": 17226,
+    "brier": 0.2237,
+    "status": "none",
+    "cuts": 0
+   },
+   {
+    "day": "2026-12-22",
+    "n": 17121,
+    "brier": 0.2244,
+    "status": "none",
+    "cuts": 0
+   },
+   {
+    "day": "2026-12-23",
+    "n": 17241,
+    "brier": 0.2227,
+    "status": "active",
+    "cuts": 9
+   },
+   {
+    "day": "2026-12-24",
+    "n": 17177,
+    "brier": 0.2246,
+    "status": "active",
+    "cuts": 13
+   },
+   {
+    "day": "2026-12-25",
+    "n": 17140,
+    "brier": 0.2221,
+    "status": "active",
+    "cuts": 15
+   },
+   {
+    "day": "2026-12-26",
+    "n": 17186,
+    "brier": 0.2241,
+    "status": "active",
+    "cuts": 10
+   },
+   {
+    "day": "2026-12-27",
+    "n": 17196,
+    "brier": 0.2255,
+    "status": "active",
+    "cuts": 12
+   },
+   {
+    "day": "2026-12-28",
+    "n": 17154,
+    "brier": 0.2248,
+    "status": "active",
+    "cuts": 10
+   },
+   {
+    "day": "2026-12-29",
+    "n": 17213,
+    "brier": 0.2237,
+    "status": "active",
+    "cuts": 12
+   },
+   {
+    "day": "2026-12-30",
+    "n": 17225,
+    "brier": 0.2243,
+    "status": "none",
+    "cuts": 0
+   },
+   {
+    "day": "2026-12-31",
+    "n": 17203,
+    "brier": 0.2229,
+    "status": "active",
+    "cuts": 15
+   },
+   {
+    "day": "2027-01-01",
+    "n": 17145,
+    "brier": 0.2236,
+    "status": "active",
+    "cuts": 13
+   },
+   {
+    "day": "2027-01-02",
+    "n": 17208,
+    "brier": 0.2228,
+    "status": "active",
+    "cuts": 14
+   }
+  ],
+  "postmortem": {
+   "top3_won": 119,
+   "top3_lost": 18,
+   "counts": {
+    "bad_luck": 13,
+    "no_price": 5
+   },
+   "recent": [
+    {
+     "day": "2027-01-01",
+     "match": "Al Nassr v Al Hilal",
+     "pick": "Over 1.5 goals",
+     "score": [
+      0,
+      1
+     ],
+     "prob": 0.8134,
+     "grade": "B",
+     "cause": "no_price",
+     "note": "No bookmaker price to cross-check: the model was on its own."
+    },
+    {
+     "day": "2026-12-27",
+     "match": "Genk v Lommel United",
+     "pick": "Over 1.5 goals",
+     "score": [
+      0,
+      1
+     ],
+     "prob": 0.8218,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 22% of the time."
+    },
+    {
+     "day": "2026-12-23",
+     "match": "Stranraer v Annan Athletic",
+     "pick": "1X: Stranraer or draw",
+     "score": [
+      2,
+      4
+     ],
+     "prob": 0.8286,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 20% of the time."
+    },
+    {
+     "day": "2026-12-22",
+     "match": "Bangkok Utd v Chiangrai United",
+     "pick": "1X: Bangkok Utd or draw",
+     "score": [
+      0,
+      1
+     ],
+     "prob": 0.8048,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 25% of the time."
+    },
+    {
+     "day": "2026-12-15",
+     "match": "Adelaide United v Brisbane Roar",
+     "pick": "Over 1.5 goals",
+     "score": [
+      0,
+      1
+     ],
+     "prob": 0.8006,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 24% of the time."
+    },
+    {
+     "day": "2026-12-13",
+     "match": "Rasisalai Utd v Sisaket United",
+     "pick": "Over 1.5 goals",
+     "score": [
+      0,
+      1
+     ],
+     "prob": 0.8322,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 14% of the time."
+    },
+    {
+     "day": "2026-12-12",
+     "match": "Raith Rovers v Morton",
+     "pick": "1X: Raith Rovers or draw",
+     "score": [
+      2,
+      3
+     ],
+     "prob": 0.8298,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 19% of the time."
+    },
+    {
+     "day": "2026-12-09",
+     "match": "VfB Stuttgart v Lille",
+     "pick": "Over 1.5 goals",
+     "score": [
+      0,
+      1
+     ],
+     "prob": 0.7874,
+     "grade": "B",
+     "cause": "no_price",
+     "note": "No bookmaker price to cross-check: the model was on its own."
+    },
+    {
+     "day": "2026-12-08",
+     "match": "Hednesford v Merthyr Town",
+     "pick": "Over 1.5 goals",
+     "score": [
+      1,
+      0
+     ],
+     "prob": 0.829,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 17% of the time."
+    },
+    {
+     "day": "2026-12-04",
+     "match": "East Bengal v Punjab",
+     "pick": "Over 1.5 goals",
+     "score": [
+      0,
+      1
+     ],
+     "prob": 0.8195,
+     "grade": "A",
+     "cause": "bad_luck",
+     "note": "Bad luck: this leg was expected to lose about 18% of the time."
+    }
+   ]
+  },
+  "cuts": 14
+ },
+ "model": {
+  "name": "Dixon-Coles + bivariate Poisson with venue form",
+  "threshold": 0.7,
+  "skipped_status": "SKIPPED_LOW_EDGE"
+ },
+ "blocked": {},
+ "notes": [
+  "[13:37:28] GOAL20 server 1.16.0 · mode full · plan free",
+  "[13:37:28] API status: Your account is suspended, check on https://dashboard.api-football.com.",
+  "[13:38:24] football-data.co.uk: 60 files, 14846 results, 132 upcoming with odds",
+  "[13:38:25] History: 20900 results (13084 from football-data.co.uk), 666 API teams matched, 15 divisions linked",
+  "[13:38:25] football-data.co.uk fallback: 0 day file(s) updated",
+  "[13:38:25] football-data.org: served from cache, 5.2 h old (next fetch in 0.8 h): 0 requests",
+  "[13:38:25] football-data.org: 86 matches read, 86 in published days, 1 day file(s) updated",
+  "[13:38:25] football-charts.com: cache only (read once a day after their 06:00 UTC update)",
+  "[13:38:26] football-charts.com: 17812 results added to the history, 0 upcoming matches added, 0 scores filled in, 0 day file(s) updated",
+  "[13:38:31] ESPN: 7 day(s) read (186 matches), 2 changed, 207 days stored",
+  "[13:38:59] ESPN leagues: 63 league-days read league by league (207 competitions), 0 changed, 0 unknown to ESPN",
+  "[13:38:59] ESPN: 0 matches added, 0 linked to matches GOAL20 had, 8 scores updated, 692 results added to the history (12 competitions only ESPN covers), 619 national-team results",
+  "[13:38:59] football-data.co.uk odds attached to 86 fixtures",
+  "[13:38:59] OddsPapi: prices already read today",
+  "[13:38:59] football-data.org standings: served from cache, 1.4 h old: 0 requests",
+  "[13:38:59] International results: 7695 results (read today)",
+  "[13:39:00] Same club or league under several names: 271 club and 68 competition copies joined, 1104 double results ignored in the ratings",
+  "[13:39:01] Predictions: 245 matches, 233 picks at 70%+, 12 SKIPPED_LOW_EDGE (60 competitions rated, 0 ratings reused from the cache, 7 cold-start ratings, 7890 national-team results)",
+  "[13:39:11] Learning review: 1585 matches re-predicted, 17208 market picks scored",
+  "[13:39:11] Learning: active · 14 correction(s) · 8 change(s)",
+  "[13:39:11] Tickets 2027-01-02: Daily Top 3 READY grade A (3 legs, odds 1.74), Longshot READY (6 legs, odds 2799.94), locked"
+ ]
+}
