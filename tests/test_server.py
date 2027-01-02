@@ -601,6 +601,7 @@ def main():
     ticket_checks(tmp)
     weak_data_checks()
     euro_checks()
+    identity_checks()
 
     print(f'\nOK · full run used {used_full} requests, quick run used {m2["requests_used"]}; '
           f'{len(rows)} history rows, {len(positive)} CSV rows mapped, odds on {len(fd_odds)} fixtures')
@@ -1371,6 +1372,59 @@ def weak_data_checks():
     finally:
         learning.gate = real_gate
     print('Weak-data NO BET and learning hold OK')
+
+
+def identity_checks():
+    """Server 1.16: one club / league / match under several names."""
+    from server.identity import unify
+    from server import tickets
+    from server.prediction_engine import PredictionEngine
+    import random
+    rnd = random.Random(5)
+    t0 = 1790000000
+    clubs = list(range(1, 9))
+    teams = [{'id': i, 'name': n} for i, n in zip(clubs, (
+        'Hearts', 'Celtic', 'Rangers', 'Aberdeen', 'Motherwell', 'Kilmarnock', 'Livingston', 'Dundee'))]
+    teams += [{'id': 101, 'name': 'Heart Of Midlothian'}, {'id': 50, 'name': 'Dundee United'}]
+    leagues = [{'id': 10, 'name': 'Premiership', 'country': 'Scotland'},
+               {'id': 11, 'name': 'Scottish Premiership', 'country': 'Scotland'},
+               {'id': 12, 'name': 'Scottish Cup', 'country': 'Scotland'}]
+    rows, mid = [], 0
+    for lap in range(4):
+        for i in range(7):
+            for k in range(4):
+                h, a = [(clubs[:7][(i + k) % 7], 8) if k == 0 else
+                        (clubs[:7][(i + k) % 7], clubs[:7][(i - k) % 7])][0]
+                mid += 1
+                rows.append([mid, t0 + (lap * 7 + i) * 7 * 86400, 10, 2026, h, a, rnd.randint(0, 3), rnd.randint(0, 2)])
+    # The other source repeats the last rounds as another league, and calls Hearts by its long name.
+    copy = [[1000 + r[0], r[1] + 3600, 11, 2026] + [101 if t == 1 else t for t in r[4:6]] + r[6:8] for r in rows[-24:]]
+    # A cup with the same clubs, and a club that only once shared a score line with Dundee.
+    cup = [[2000 + i, t0 + (28 * 7 + i) * 86400, 12, 2026, i + 1, 8 - i, 1, 0] for i in range(4)]
+    r = next(x for x in rows if x[5] == 8)
+    once = [[3000, r[1], 12, 2026, r[4], 50, r[6], r[7]], [3001, r[1] + 7 * 86400, 12, 2026, 50, 2, 9, 9]]
+    history = {'m': rows + copy + cup + once, 't': teams, 'l': leagues}
+    clean, same = unify(history)
+    assert same.team(101) == 1 and same.team(1) == 1, same.teams
+    assert same.league(11) == 10 and same.league(12) == 12, same.leagues
+    assert same.team(50) == 50 and same.team(8) == 8, same.teams
+    assert same.dropped == 24 and len(clean['m']) == len(history['m']) - 24, same.dropped
+    assert len(history['m']) == len(rows) + 30, 'the input must not change'
+    # Both spellings get the same numbers and keep their own published ids.
+    now = t0 + 33 * 7 * 86400
+    engine = PredictionEngine(history, None, lambda *a: None, now=now)
+    fx = lambda i, lg, h, hn: {'id': i, 'ts': now + 86400, 'lg': {'id': lg, 'name': 'x'},
+                               'h': {'id': h, 'name': hn}, 'a': {'id': 2, 'name': 'Celtic'}}
+    a = engine.predict_match(fx(1, 10, 1, 'Hearts'))
+    b = engine.predict_match(fx(2, 11, 101, 'Heart Of Midlothian'))
+    assert a['probs'] == b['probs'] and b['quality'] == 'full', (a['probs'], b['probs'], b['quality'])
+    assert (b['lg'], b['h'], b['a']) == (11, 101, 2) and a['same'] == b['same']
+    # A ticket uses the match once: the listing with a price.
+    assert [p['id'] for p in tickets.one_per_match([a, b], {'2': {'v': [{'m': 'home', 'o': 2}]}})] == [2]
+    assert [p['id'] for p in tickets.one_per_match([a, b])] == [1]
+    later = dict(b, id=3, ts=b['ts'] + 5 * 86400)
+    assert len(tickets.one_per_match([a, later])) == 2
+    print('One club, one league, one match OK')
 
 
 def euro_checks():

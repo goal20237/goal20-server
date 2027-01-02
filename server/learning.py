@@ -24,6 +24,7 @@ import time
 from datetime import datetime, timezone
 
 from . import config
+from .identity import unify
 from .prediction_engine import DAY, PredictionEngine, settle_leg
 
 PATH = os.path.join(config.DATA, 'learning', 'report.json')
@@ -139,6 +140,7 @@ def gate(rows):
 def collect(history, cache=None, log=print, now=None, days=90, max_matches=1600, budget_s=150):
     """Walk-forward predictions for finished matches: [{ts, lg, cold, m, p, won}]."""
     now = now if now is not None else int(datetime.now(timezone.utc).timestamp())
+    history, _ = unify(history)     # every match reviewed once
     engine = _Review(history, cache, log, now=now)
     teams = {t['id']: t.get('name') or '' for t in history.get('t', [])}
     leagues = {l['id']: l for l in history.get('l', [])}

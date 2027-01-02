@@ -118,7 +118,7 @@ def learned_adjustment(pred, market):
     """Most cautious applicable correction for this match and market (0.0 if none)."""
     if not LEARNED:
         return 0.0
-    keys = [f'{market}|all', f'{market}|L{pred.get("lg")}']
+    keys = [f'{market}|all', f'{market}|L{pred.get("same_lg", pred.get("lg"))}']
     if is_cold(pred):
         keys.append(f'{market}|cold')
     return min([0.0] + [LEARNED[k] for k in keys if k in LEARNED])
@@ -227,6 +227,26 @@ def _open(pred, now, min_evidence, allow_cold=False):
     return min(ev) >= min_evidence
 
 
+def one_per_match(preds, odds=None):
+    """The same match can be listed twice under two spellings of a club
+    ('Hearts' / 'Heart Of Midlothian'). A ticket may use it once: the listing
+    with a bookmaker price is kept, else the first one."""
+    def priced(p):
+        return bool(((odds or {}).get(str(p['id'])) or {}).get('v'))
+    kept, where = [], {}
+    for p in preds:
+        pair = tuple(p.get('same') or (p.get('h'), p.get('a')))
+        twin = None
+        if None not in pair:
+            twin = next((i for i in where.get(pair, []) if abs(kept[i].get('ts', 0) - p.get('ts', 0)) < 6 * 3600), None)
+        if twin is None:
+            where.setdefault(pair, []).append(len(kept))
+            kept.append(p)
+        elif priced(p) and not priced(kept[twin]):
+            kept[twin] = p
+    return kept
+
+
 def volatility_reasons(pred):
     """Why a match carries higher human variance (empty = stable)."""
     reasons = list((pred.get('volatility') or {}).get('reasons') or [])
@@ -296,7 +316,7 @@ def generate_daily_top3(preds, now, day='', odds=None):
     first, then B, then C, never below 65%, one leg per match."""
     lo, hi = TOP3['fair_band']
     ranked = []
-    for pred in preds:
+    for pred in one_per_match(preds, odds):
         if not _open(pred, now, TOP3['min_evidence'], allow_cold=True):
             continue
         reasons = volatility_reasons(pred)
@@ -377,7 +397,7 @@ def generate_high_odds_accumulator(preds, odds, now, day='', target_odds=LONGSHO
        then says so and loses the +EV badge."""
     value, fallback = [], []
     priced = 0
-    for pred in preds:
+    for pred in one_per_match(preds, odds):
         if not _open(pred, now, LONGSHOT['min_evidence'], allow_cold=True):
             continue
         cold = is_cold(pred)

@@ -14,7 +14,7 @@
    model was LESS accurate than the full ratings, so form only adjusts them.
 3. Exact scores 0-0 .. 10-10: bivariate Poisson (a shared component lambda3
    for matches where both sides score together) with the Dixon-Coles
-   low-score correction rho. Every market is a sum over that matrix.
+   low-score correction rho (one shared value). Every market is a sum over that matrix.
 4. filter_high_confidence_picks(): the single safest market at 70.0% or
    more, otherwise the match is SKIPPED_LOW_EDGE (no bet).
 5. explain(): three plain-language bullets for every match.
@@ -31,6 +31,7 @@ import math
 import re
 from datetime import datetime, timezone
 
+from .identity import unify
 from .names import is_youth
 
 PARAMS = {
@@ -47,7 +48,12 @@ PARAMS = {
     'venue_decay': 0.9,
     'venue_prior': 20,
     'threshold': 0.70,
+    # Low-score correction. Fitting it per league was mostly noise: one shared
+    # value was better before AND after 15 October 2026 (18,335 matches).
+    # None = fit it per league, as before server 1.16.
+    'rho': -0.05,
 }
+RATINGS_VERSION = 2        # raise when the ratings formula changes: stored fits are then redone
 
 # Human volatility (server 1.10): matches where line-ups, motivation or
 # fatigue make the numbers less reliable. They are flagged everywhere and
@@ -109,7 +115,8 @@ def is_euro_cup(league):
     competition name: 'UEFA Champions League', 'UEFA Conference League
     Qualifying', 'UEFA Europa Conference League' ..."""
     name = (league or {}).get('name') or ''
-    return ('uefa' in name.lower() and bool(_EURO_CUP.search(name))
+    european = 'uefa' in name.lower() or (league or {}).get('country') == 'Europe'
+    return (european and bool(_EURO_CUP.search(name))
             and not _EURO_EXCLUDE.search(name))
 
 
@@ -154,7 +161,7 @@ def fit_league_levels(train, prior=EURO['offset_prior'], iterations=EURO['iterat
 
 
 # National teams play about 10 matches a year: a longer memory.
-POOL_PARAMS = dict(PARAMS, half_life_days=365, train_days=1460)
+POOL_PARAMS = dict(PARAMS, half_life_days=365, train_days=1460, rho=None)   # rho still fitted: not re-tested
 
 # The 12 markets, in tie-break order.
 MARKETS = ['1', 'X', '2', '1X', 'X2', '12', 'O1.5', 'U1.5', 'O2.5', 'U2.5', 'BTTS_YES', 'BTTS_NO']
@@ -260,9 +267,9 @@ def fit_league(rows, cutoff, prior, p=PARAMS):
     mn = math.sqrt(hl * al)
     lam = [(att[hi[i]] * de[ai[i]] * (mn if nt[i] else hl), att[ai[i]] * de[hi[i]] * (mn if nt[i] else al))
            for i in rng]
-    # Low-score correction rho: grid search on the real goals.
-    rho, best = 0.0, -math.inf
-    for step in range(36):
+    # Low-score correction rho: the shared value, or a grid search on the real goals.
+    rho, best = p.get('rho'), -math.inf
+    for step in range(36 if rho is None else 0):
         r_ = -0.25 + step * 0.01
         ll, ok = 0.0, True
         for i in rng:
@@ -523,6 +530,10 @@ class PredictionEngine:
         self.cache = cache
         self.log = log
         self.now = now if now is not None else int(datetime.now(timezone.utc).timestamp())
+        # Server 1.16: a club, competition or match stored under several ids
+        # (one per source) is rated as one. Published ids stay as they were.
+        history, self.same = unify(history)
+        self.rows = history['m']
         self.leagues = {l['id']: l for l in history.get('l', [])}
         self.pools = dict(pools or {})
         self.by_league = {}
@@ -532,7 +543,7 @@ class PredictionEngine:
         for rows in self.by_league.values():
             rows.sort(key=lambda r: r[1])
         self._fits = {}
-        self._euro_ids = {lid for lid, l in self.leagues.items() if is_euro_cup(l)}
+        self._euro_ids = {self.same.league(lid) for lid, l in self.leagues.items() if is_euro_cup(l)}
         self._euro = {}
         self._venue = {}
         self._by_team = None
@@ -552,7 +563,7 @@ class PredictionEngine:
         oldest = cutoff - p['train_days'] * DAY
         count = sum(1 for r in rows if oldest <= r[1] < cutoff)
         fit = None
-        tag = league * 1000 + prior  # one cache row per competition and prior
+        tag = (league * 1000 + prior) * 10 + RATINGS_VERSION  # one cache row per competition and prior
         if self.cache is not None and count >= p['min_league_matches']:
             fit = self.cache.get_fit(tag, cutoff, count)
             if fit is not None:
@@ -656,6 +667,19 @@ class PredictionEngine:
         return pred
 
     def predict_match(self, fx):
+        """The prediction of one fixture, rated with everything GOAL20 knows
+        about both clubs under any name; the published ids are the fixture's."""
+        ids = (fx['lg']['id'], fx['h']['id'], fx['a']['id'])
+        if fx.get('pool') in self.pools:
+            return self._predict(fx)
+        lg, h, a = self.same.league(ids[0]), self.same.team(ids[1]), self.same.team(ids[2])
+        pred = self._predict(dict(fx, lg=dict(fx['lg'], id=lg), h=dict(fx['h'], id=h), a=dict(fx['a'], id=a)))
+        pred['lg'], pred['h'], pred['a'] = ids
+        pred['same'] = [h, a]     # two listings of one match share these
+        pred['same_lg'] = lg      # the learning loop's corrections use this id
+        return pred
+
+    def _predict(self, fx):
         home, away = fx['h'].get('name') or 'Home', fx['a'].get('name') or 'Away'
         league = self.leagues.get(fx['lg']['id']) or fx['lg']
         pool = self.pools.get(fx.get('pool'))

@@ -188,6 +188,14 @@ tests/test_server.py  offline end-to-end test:  python tests/test_server.py
 ## Backup address for phones
 Some mobile networks cannot reach `github.io`. After every run the published files are also saved in the `site` branch (always one commit, replaced each time). App 2.25.1 and later try it through `raw.githubusercontent.com`, then `cdn.jsdelivr.net`, when the main address does not answer. Do not edit or delete that branch: the next run rebuilds it.
 
+## 1.16.0
+One club, one league, one match. The sources spell names differently, so about 250 clubs and 65 leagues were stored under two or more names ("Hearts" / "Heart Of Midlothian", "La Liga" / "Spanish LALIGA") and about 1,100 results were counted twice. `server/identity.py` finds these copies from the results themselves (same opponent, same hours, same score) and the ratings now use them as one. Names and ids on the phone do not change. Other changes:
+- The European cup formula now also rates matches listed as "Champions League" without "UEFA" in the name.
+- A ticket can never hold the same match twice under two spellings.
+- The low-score correction is one shared value (-0.05) instead of a noisy fit per league (national teams unchanged).
+
+Walk-forward test, each match rated only from older results (log loss, lower is better): on 10,568 matches from 15 October 2026 to 1 January 2027, 1X2 went from 1.0375 to 1.0343 (gain 95% range 0.0014 to 0.0048), Over/Under 2.5 from 0.6826 to 0.6812, both teams to score from 0.6905 to 0.6895. Settings were compared on 7,767 earlier matches (June to 14 October), where the gain was smaller and not clear on its own (1X2 1.0366 to 1.0354). Matches refused for thin data fell 11% (5,061 to 4,504). The Daily Top 3, replayed without bookmaker prices, won 64% of its cards both before and after: this makes the percentages more accurate, it does not promise more winning cards and does not show an edge over bookmakers. Tried and not kept: longer memory (270, 365 days), lighter or heavier rating priors, a goal-level boost.
+
 ## 1.15.0
 European cup formula. Champions League, Europa League and Conference League matches (qualifiers included) are no longer rated from the cup's own few results. Each club keeps its strength inside its own league, and every league gets one level (how strong its clubs are in Europe), learned from all earlier European results. Honest test: parameters were chosen on July to 14 September 2026 only, then the formula predicted 234 later European matches it had not seen. 1X2 log loss (lower is better) was 0.976, against 1.024 for the old formula and 1.045 for simply using the cup's averages. The gain is real (95% range 0.006 to 0.093) but this does not show the formula beats bookmaker odds. NO BET when GOAL20 cannot rate a club in its own league, or has seen fewer than 6 European matches from that club's league. Also includes the publish retry and the weak-data NO BET fixes.
 
