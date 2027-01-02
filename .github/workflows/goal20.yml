@@ -85,6 +85,23 @@ jobs:
           path: site
           include-hidden-files: true
 
+      # Backup copy of the published files for phones whose network cannot
+      # reach github.io (app 2.25.1+): the "site" branch, which the app reads
+      # through raw.githubusercontent.com or cdn.jsdelivr.net. It is replaced
+      # every run (one commit, no history). A failure here never stops the run.
+      - name: Publish the backup copy
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/site.index"
+          git --work-tree=site add -A -f .
+          commit=$(git -c user.name="goal20-bot" -c user.email="goal20-bot@users.noreply.github.com" \
+            commit-tree "$(git write-tree)" -m "GOAL20 site $(date -u +%Y-%m-%dT%H:%MZ)")
+          git push -f origin "$commit:refs/heads/site"
+          # jsDelivr keeps branch files for hours: ask it to forget them.
+          git ls-tree -r --name-only "$commit" | xargs -P 4 -I{} curl -sS -m 15 -o /dev/null \
+            "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@site/{}" || true
+
       # GitHub sometimes cannot see the files it was just given ("Fetching
       # artifact metadata failed"). The first try may fail; if it does, wait
       # 30 seconds and publish once more. The run only fails if both fail.
