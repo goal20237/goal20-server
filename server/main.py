@@ -1207,6 +1207,8 @@ def make_predictions(history, cache, intl_rows=()):
     """predictionEngine over yesterday, today and tomorrow (Cameroon days).
     National teams are rated together from intl_rows."""
     engine = PredictionEngine(history, cache, log, pools={'intl': internationals.POOL}, pool_rows=intl_rows)
+    log(f'Same club or league under several names: {len(engine.same.teams)} club and {len(engine.same.leagues)} '
+        f'competition copies joined, {engine.same.dropped} double results ignored in the ratings')
     out = {}
     for i in (-1, 0, 1):
         k = config.day_key(config.today_cm() + timedelta(days=i))
